@@ -405,20 +405,17 @@ def envelope(command: str, **fields: Any) -> str:
 def tag_setup(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    subset: dict[str, Any] | None = None,
     check: str | None = None,
     mode: Literal["local", "shared"] = "shared",
 ) -> tuple[Path, Path]:
-    """A project in `mode` and a vault holding VAULT_TAGS; the fake CLI answers `subset` with `subset`."""
+    """A project in `mode` and a vault holding VAULT_TAGS; the fake CLI's `check` answers `check` (default: ok)."""
     vault = make_vault(tmp_path / "vault")
     (vault / ".tow" / "config.json").write_text('{"kind": "vault"}\n', encoding="utf-8")
     (vault / ".tow" / "tag-dictionary.json").write_text(json.dumps(VAULT_TAGS), encoding="utf-8")
     (vault / "03_Resources").mkdir()
     project = init_repo(tmp_path / "project")
     assert tow_project.cmd_project_init(project, vault, TAG_CFG, mode, [], True) == 0
-    outputs = {"subset": envelope("subset", dictionary=VAULT_TAGS if subset is None else subset)}
-    outputs["check"] = check or envelope("check")
-    fake_cli(tmp_path, monkeypatch, {}, outputs)
+    fake_cli(tmp_path, monkeypatch, {}, {"check": check or envelope("check")})
     return project, vault
 
 
@@ -451,8 +448,8 @@ def sha256(path: Path) -> str:
 def test_project_tag_writes_tracked_entries_to_documents_json(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    subset = {key: VAULT_TAGS[key] for key in ("parent", "used")}
-    project, vault = tag_setup(tmp_path, monkeypatch, subset)
+    expected = {key: VAULT_TAGS[key] for key in ("parent", "used")}
+    project, vault = tag_setup(tmp_path, monkeypatch)
     document = project / "proposal.md"
     document.write_bytes(b"# Proposal\r\n\r\nText.\r\n")
     git(project, "add", "proposal.md")
@@ -474,7 +471,7 @@ def test_project_tag_writes_tracked_entries_to_documents_json(
     bundle = project / ".tow"
     assert read_json(bundle / "documents.json") == {"proposal.md": {"tags": ["used"], "sha256": sha256(document)}}
     assert (bundle / "documents.json").read_text(encoding="utf-8").count("\n") == 3
-    assert read_json(bundle / "tag-dictionary.json") == subset
+    assert read_json(bundle / "tag-dictionary.json") == expected
     assert not (bundle / "documents.local.json").exists()
 
     assert tow.main(["--root", str(vault), "project", "tag", str(changes), "--apply"]) == 0
@@ -484,7 +481,7 @@ def test_project_tag_writes_tracked_entries_to_documents_json(
 def test_project_tag_routes_untracked_files_to_the_local_file_in_shared_mode(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    project, vault = tag_setup(tmp_path, monkeypatch, {key: VAULT_TAGS[key] for key in ("parent", "used")})
+    project, vault = tag_setup(tmp_path, monkeypatch)
     for name in ("tracked.md", "draft.md", "private.md"):
         (project / name).write_text(f"{name}\n", encoding="utf-8")
     (project / ".gitignore").write_text("private.md\n", encoding="utf-8")
@@ -520,11 +517,10 @@ def test_project_tag_refuses_a_local_file_that_git_does_not_ignore(
     assert snapshot(project) == before
 
 
-def test_project_tag_keeps_project_only_concepts_across_a_refresh(
+def test_project_tag_keeps_every_existing_entry(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    subset = {key: VAULT_TAGS[key] for key in ("parent", "used")}
-    project, vault = tag_setup(tmp_path, monkeypatch, subset)
+    project, vault = tag_setup(tmp_path, monkeypatch)
     (project / "note.md").write_text("note\n", encoding="utf-8")
     git(project, "add", "note.md")
     project_only = {"description": "Project concept", "aliases": ["po"], "broader": ["parent"], "facet": "x"}
@@ -539,16 +535,15 @@ def test_project_tag_keeps_project_only_concepts_across_a_refresh(
     assert project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]}), apply=False) == 0
     assert capsys.readouterr().out.splitlines() == [
         "would add note.md to .tow/documents.json",
-        "would remove other from .tow/tag-dictionary.json",
         "would add parent to .tow/tag-dictionary.json",
-        "would update used in .tow/tag-dictionary.json",
     ]
     assert project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]})) == 0
 
-    assert read_json(project / ".tow" / "tag-dictionary.json") == {**subset, "project-only": project_only}
+    dictionary_path = project / ".tow" / "tag-dictionary.json"
+    assert read_json(dictionary_path) == {**old, "parent": VAULT_TAGS["parent"]}
 
 
-def test_project_tag_asks_subset_for_vault_tags_and_project_broader_targets(
+def test_project_tag_adds_missing_vault_concepts_with_their_broader_chain(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     project, vault = tag_setup(tmp_path, monkeypatch)
@@ -566,11 +561,7 @@ def test_project_tag_asks_subset_for_vault_tags_and_project_broader_targets(
 
     assert project_tag(project, vault, changes) == 0
 
-    subset_call, check_call = read_json(tmp_path / "calls.json")
-    assert subset_call == [
-        "subset", "other", "parent", "root", "used",
-        "--root", str(vault), "--dictionary", ".tow/tag-dictionary.json", "--names", "kebab", "--json",
-    ]  # fmt: skip
+    [check_call] = read_json(tmp_path / "calls.json")
     assert check_call[:3] == ["check", "--root", str(project)]
     assert check_call[3] == "--dictionary" and check_call[5:] == ["--json"]
     assert Path(check_call[4]).is_absolute() and not Path(check_call[4]).exists()
@@ -579,6 +570,97 @@ def test_project_tag_asks_subset_for_vault_tags_and_project_broader_targets(
         "project-only": {"description": "P", "broader": ["root"]},
         "new-concept": concept,
     }
+
+
+def write_vault_tags(vault: Path, tags: dict[str, Any]) -> None:
+    (vault / ".tow" / "tag-dictionary.json").write_text(json.dumps(tags), encoding="utf-8")
+
+
+def test_project_tag_stops_the_broader_chain_at_an_existing_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project, vault = tag_setup(tmp_path, monkeypatch)
+    write_vault_tags(vault, {**VAULT_TAGS, "parent": {**VAULT_TAGS["parent"], "broader": ["root"]}})
+    (project / "note.md").write_text("note\n", encoding="utf-8")
+    git(project, "add", "note.md")
+    ours: dict[str, Any] = {"description": "Ours", "broader": []}
+    dictionary_path = project / ".tow" / "tag-dictionary.json"
+    dictionary_path.write_text(json.dumps({"parent": ours}), encoding="utf-8")
+
+    assert project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]})) == 0
+
+    assert read_json(dictionary_path) == {"parent": ours, "used": VAULT_TAGS["used"]}
+
+
+@pytest.mark.parametrize(("related", "kept"), [(["other", "root"], ["root"]), (["other"], None)])
+def test_project_tag_keeps_related_links_only_to_entries_in_the_dictionary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, related: list[str], kept: list[str] | None
+) -> None:
+    project, vault = tag_setup(tmp_path, monkeypatch)
+    write_vault_tags(vault, {**VAULT_TAGS, "used": {**VAULT_TAGS["used"], "related": related}})
+    (project / "note.md").write_text("note\n", encoding="utf-8")
+    git(project, "add", "note.md")
+    dictionary_path = project / ".tow" / "tag-dictionary.json"
+    dictionary_path.write_text(json.dumps({"root": VAULT_TAGS["root"]}), encoding="utf-8")
+
+    assert project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]})) == 0
+
+    used = read_json(dictionary_path)["used"]
+    assert ("related" in used) == (kept is not None)
+    if kept is not None:
+        assert used["related"] == kept
+    assert "other" not in read_json(dictionary_path)
+
+
+def test_project_tag_copies_a_malformed_vault_entry_for_check_to_judge(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    issue = {"code": "invalid-entry", "severity": "error", "message": "used: entry must be an object"}
+    check = json.dumps({"schemaVersion": 1, "command": "check", "ok": False, "issues": [issue]})
+    project, vault = tag_setup(tmp_path, monkeypatch, check)
+    write_vault_tags(vault, {**VAULT_TAGS, "used": "bogus"})
+    (project / "note.md").write_text("note\n", encoding="utf-8")
+    git(project, "add", "note.md")
+    before = snapshot(project)
+
+    with pytest.raises(tow.ConfigError, match="entry must be an object"):
+        project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]}))
+
+    assert snapshot(project) == before
+
+
+def test_project_tag_never_imports_a_vault_concept_the_project_already_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project, vault = tag_setup(tmp_path, monkeypatch)
+    (project / "note.md").write_text("note\n", encoding="utf-8")
+    git(project, "add", "note.md")
+    ours: dict[str, Any] = {"description": "R", "aliases": ["used"], "broader": []}
+    dictionary_path = project / ".tow" / "tag-dictionary.json"
+    dictionary_path.write_text(json.dumps({"retrieval": ours}), encoding="utf-8")
+
+    assert project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]})) == 0
+
+    assert read_json(dictionary_path) == {"retrieval": ours}
+    assert read_json(project / ".tow" / "documents.json")["note.md"]["tags"] == ["used"]
+
+
+def test_project_tag_refuses_a_concept_already_in_the_project_dictionary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project, vault = tag_setup(tmp_path, monkeypatch)
+    (project / "note.md").write_text("note\n", encoding="utf-8")
+    git(project, "add", "note.md")
+    (project / ".tow" / "tag-dictionary.json").write_text(
+        json.dumps({"mine": {"description": "M", "broader": []}}), encoding="utf-8"
+    )
+    changes = write_changes(tmp_path, {"note.md": ["mine"]}, {"Mine": {"description": "X", "broader": []}})
+    before = snapshot(project)
+
+    with pytest.raises(tow.ConfigError, match="already in the project dictionary"):
+        project_tag(project, vault, changes)
+
+    assert snapshot(project) == before
 
 
 @pytest.mark.parametrize(
@@ -622,7 +704,7 @@ def test_project_tag_validates_the_new_dictionary_before_replacing_it(
 ) -> None:
     issue = {"code": "unknown-reference", "severity": "error", "message": "new-concept.broader: unknown tag nowhere"}
     check = json.dumps({"schemaVersion": 1, "command": "check", "ok": False, "issues": [issue]})
-    project, vault = tag_setup(tmp_path, monkeypatch, {}, check)
+    project, vault = tag_setup(tmp_path, monkeypatch, check)
     (project / "note.md").write_text("note\n", encoding="utf-8")
     git(project, "add", "note.md")
     changes = write_changes(
@@ -637,7 +719,7 @@ def test_project_tag_validates_the_new_dictionary_before_replacing_it(
 
 
 def test_project_tag_never_edits_project_documents(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    project, vault = tag_setup(tmp_path, monkeypatch, {key: VAULT_TAGS[key] for key in ("parent", "used")})
+    project, vault = tag_setup(tmp_path, monkeypatch)
     (project / "note.md").write_bytes(b"\xef\xbb\xbf---\r\ntags: [old]\r\n---\r\n# Before\r\nContent")
     (project / "docs").mkdir()
     (project / "docs" / "plain.md").write_bytes(b"No frontmatter, no newline")
@@ -656,8 +738,8 @@ def test_project_tag_never_edits_project_documents(tmp_path: Path, monkeypatch: 
 def test_project_tag_keeps_tags_of_local_files_out_of_the_shared_dictionary(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    subset = {key: VAULT_TAGS[key] for key in ("parent", "root", "used")}
-    project, vault = tag_setup(tmp_path, monkeypatch, subset)
+    expected = {key: VAULT_TAGS[key] for key in ("parent", "root", "used")}
+    project, vault = tag_setup(tmp_path, monkeypatch)
     for name in ("tracked.md", "draft.md"):
         (project / name).write_text(f"{name}\n", encoding="utf-8")
     git(project, "add", "tracked.md")
@@ -674,15 +756,16 @@ def test_project_tag_keeps_tags_of_local_files_out_of_the_shared_dictionary(
 
     assert project_tag(project, vault, write_changes(tmp_path, documents)) == 0
 
-    assert read_json(tmp_path / "calls.json")[0][:5] == ["subset", "parent", "root", "used", "--root"]
-    assert read_json(project / ".tow" / "tag-dictionary.json") == {**subset, **chain, **others}
+    dictionary = read_json(project / ".tow" / "tag-dictionary.json")
+    assert dictionary == {**expected, **chain, **others}
+    assert "other" not in dictionary  # only a local file uses it
     assert read_json(project / ".tow" / "documents.local.json")["draft.md"]["tags"] == ["used", "other", "po-local"]
 
 
 def test_project_tag_refuses_a_new_concept_used_only_by_local_files_in_shared_mode(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    project, vault = tag_setup(tmp_path, monkeypatch, {})
+    project, vault = tag_setup(tmp_path, monkeypatch)
     (project / "draft.md").write_text("draft\n", encoding="utf-8")
     changes = write_changes(tmp_path, {"draft.md": ["new-local"]}, {"new-local": {"description": "N", "broader": []}})
     before = snapshot(project)
@@ -696,7 +779,7 @@ def test_project_tag_refuses_a_new_concept_used_only_by_local_files_in_shared_mo
 def test_project_tag_accepts_a_new_concept_on_untracked_files_in_local_mode(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    project, vault = tag_setup(tmp_path, monkeypatch, {}, mode="local")
+    project, vault = tag_setup(tmp_path, monkeypatch, mode="local")
     (project / "draft.md").write_text("draft\n", encoding="utf-8")
     concept: dict[str, Any] = {"description": "N", "broader": []}
 
@@ -713,7 +796,7 @@ def test_project_tag_accepts_a_new_concept_on_untracked_files_in_local_mode(
 def test_project_tag_writes_a_moved_entry_to_its_new_file_first(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tracked: bool
 ) -> None:
-    project, vault = tag_setup(tmp_path, monkeypatch, {key: VAULT_TAGS[key] for key in ("parent", "used")})
+    project, vault = tag_setup(tmp_path, monkeypatch)
     (project / "draft.md").write_text("draft\n", encoding="utf-8")
     if tracked:
         git(project, "add", "draft.md")
@@ -990,7 +1073,7 @@ def test_project_concepts_emits_additions_only(
         "description": "Vault concept",
         "aliases": ["v"],
         "broader": [],
-    }  # project subset prunes the vault's related link
+    }  # project entry has no related link
     project_only = {"description": "Project concept", "aliases": ["pc"], "broader": ["vault-tag"]}
     project_child = {"description": "Project child", "broader": ["project-only"], "related": []}
     (vault / ".tow" / "tag-dictionary.json").write_text(json.dumps({"vault-tag": vault_entry}), encoding="utf-8")
@@ -1167,7 +1250,8 @@ def test_lookup_merges_vault_then_project_results_sorted_by_path(
     }
     calls = read_json(calls_path)
     project_call = next(call for call in calls if call["args"][call["args"].index("--root") + 1] == str(project))
-    assert project_call["dictionary"] == {**project_dictionary, **current_vault_dictionary}
+    assert project_call["dictionary"] == {**current_vault_dictionary, **project_dictionary}
+    assert project_call["dictionary"]["used"] == project_entry
     assert project_call["tags_files"] == [str(project / ".tow" / "documents.json")]
     assert "--exclude" in project_call["args"] and "docs/private" in project_call["args"]
     assert snapshot(project) == before_project

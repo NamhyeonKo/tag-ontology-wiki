@@ -17,7 +17,8 @@
   tow.py [--root DIR] project init --mode {local,shared} [--exclude GLOB] [--apply]
                                              initialize project metadata
   tow.py [--root DIR] project tag CHANGES [--apply]
-                                             attach approved tags to project documents and refresh the subset
+                                             attach approved tags to project documents and add missing
+                                             concepts to the project dictionary
   tow.py project status|files              report project metadata or list Markdown files by Git status
   tow.py [--root DIR] project concepts PROJECT
                                              print additions for project-only concepts (from inside the vault)
