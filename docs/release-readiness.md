@@ -1,13 +1,30 @@
-# Release readiness: TOW 0.5.10
+# Release readiness for TOW 0.6.0
 
-## Release scope (0.5.10)
+## Release scope (0.6.0)
+
+- The project owns its canonical `.tow/tag-dictionary.json`. Tagging preserves existing entries and adds only missing concepts. Shared mode applies its tracked-document requirement to new concepts. Edit the dictionary directly to redefine an existing concept.
+- Project lookup prefers the project entry when the vault has a concept with the same name. Existing dictionaries require no migration. [PR #56](https://github.com/NamhyeonKo/tag-ontology-wiki/pull/56)
+- Set the Python project, host manifests, lockfile, and installation guide to 0.6.0. Keep the `tag-ontology@0.3.2` pin. The README editions describe project metadata and tagging at a level that still applies to the canonical dictionary.
+
+## Candidate verification (0.6.0) — 2026-12-08
+
+- Ruff lint and format checks and strict Pyright passed. The default pytest run had 409 passed and 10 real CLI tests skipped.
+- All 419 tests passed with `TOW_TAG_ONTOLOGY="npx --yes tag-ontology@0.3.2"`, including the 10 real CLI integration tests.
+- Packaging passed all 13 tests with `uv run pytest tests/test_packaging.py -v`.
+- Skill scenarios were not run on any host. The two-host search evaluation does not apply because `tow search` and `tow-query` are unchanged.
+
+---
+
+## Historical release readiness for TOW 0.5.10
+
+### Release scope (0.5.10)
 
 - `tow-review`, `tow-link`, `tow-merge` and `tow-ingest` name one `tow search` query with an example for their step. In 0.5.9 they only pointed to the shared search policy, and models that did not open the conventions searched with grep or find.
 - `tow lookup` lists a current project without `.tow/config.json` under `unavailable`, like `tow search`.
 - CONTRIBUTING lists three model checks for releases that change `tow search` or `tow-query`.
 - README editions say the four skills use the same `tow search`. Pin `tag-ontology@0.3.2` (published: `add` writes `facet` after `related`); update host manifests, Python metadata, lockfile, README editions and the installation guide to 0.5.10.
 
-## Candidate verification (0.5.10) — 2026-11-12
+### Candidate verification (0.5.10) — 2026-11-12
 
 - Local checks: Ruff lint/format and strict Pyright pass; `pytest` 403 passed with 10 real-CLI tests skipped; all 413 pass with `TOW_TAG_ONTOLOGY="npx --yes tag-ontology@0.3.2"`.
 - Installed 0.5.9 on Claude Code, Codex and Antigravity matched `main` byte for byte. Installed-skill runs of five skills on all three hosts stopped for approval and wrote nothing (vault copies). Flash and Sonnet used grep or find in the four skills above; Luna used `tow search`.
