@@ -606,7 +606,9 @@ def test_project_tag_keeps_related_links_only_to_entries_in_the_dictionary(
     assert project_tag(project, vault, write_changes(tmp_path, {"note.md": ["used"]})) == 0
 
     used = read_json(dictionary_path)["used"]
-    assert used.get("related") == kept
+    assert ("related" in used) == (kept is not None)
+    if kept is not None:
+        assert used["related"] == kept
     assert "other" not in read_json(dictionary_path)
 
 
@@ -1071,7 +1073,7 @@ def test_project_concepts_emits_additions_only(
         "description": "Vault concept",
         "aliases": ["v"],
         "broader": [],
-    }  # project subset prunes the vault's related link
+    }  # project entry has no related link
     project_only = {"description": "Project concept", "aliases": ["pc"], "broader": ["vault-tag"]}
     project_child = {"description": "Project child", "broader": ["project-only"], "related": []}
     (vault / ".tow" / "tag-dictionary.json").write_text(json.dumps({"vault-tag": vault_entry}), encoding="utf-8")
