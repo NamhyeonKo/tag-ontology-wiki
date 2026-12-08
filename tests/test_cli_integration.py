@@ -213,7 +213,7 @@ def test_real_cli_project_concepts_imports_each_broader_link_once(
     }
 
 
-def test_real_cli_project_tag_refreshes_the_subset_and_validates_it(
+def test_real_cli_project_tag_adds_missing_concepts_and_validates_them(
     real_vault: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (tmp_path / "gitconfig").write_text("")
@@ -240,9 +240,18 @@ def test_real_cli_project_tag_refreshes_the_subset_and_validates_it(
     assert set(dictionary) == {"bm25", "information-retrieval", "rag", "ranking-lab"}
     assert dictionary["ranking-lab"] == concept
     assert json.loads((project / ".tow" / "documents.json").read_text())["notes.md"]["tags"] == ["rag", "ranking-lab"]
+    dictionary["rag"]["description"] = "Ours"
+    (project / ".tow" / "tag-dictionary.json").write_text(json.dumps(dictionary))
+    changes.write_text(json.dumps({"documents": {"notes.md": ["rag", "ranking-lab"]}, "concepts": {}}))
+    run(real_vault, "project", "tag", str(changes), "--apply")
+    assert json.loads((project / ".tow" / "tag-dictionary.json").read_text())["rag"]["description"] == "Ours"
     project_before = snapshot(project / ".tow")
-    concept["broader"] = ["nowhere"]
-    changes.write_text(json.dumps({"documents": {}, "concepts": {"ranking-lab": concept}}))
+    broken = {"description": "B", "broader": ["nowhere"]}
+    changes.write_text(
+        json.dumps(
+            {"documents": {"notes.md": ["rag", "ranking-lab", "broken-lab"]}, "concepts": {"broken-lab": broken}}
+        )
+    )
     run(real_vault, "project", "tag", str(changes), "--apply", code=2)
     assert snapshot(project / ".tow") == project_before
     assert snapshot(real_vault) == vault_before
