@@ -9,7 +9,7 @@ import os
 import re
 import subprocess
 import tempfile
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Literal, cast
 
@@ -295,6 +295,7 @@ def cmd_project_tag(project: Path, vault: Path, vault_cfg: Mapping[str, str], ch
     """Preview or apply an approved change set to project document metadata and the project dictionary.
 
     Writes only project .tow/ files; project documents and the vault dictionary are never written.
+    The project dictionary is canonical: keeps every existing dictionary entry; adds only missing concepts.
     """
     project_root = _project_root(project)
     documents, concepts = _read_changes(changes)
@@ -302,21 +303,20 @@ def cmd_project_tag(project: Path, vault: Path, vault_cfg: Mapping[str, str], ch
     old = {name: _read_object(project_root / name, missing_ok=True) for name in (DOCUMENTS, LOCAL_DOCUMENTS)}
     old_dictionary = _read_object(project_root / PROJECT_DICTIONARY, missing_ok=True)
 
-    project_only = {key: value for key, value in old_dictionary.items() if key not in vault_tags}
-    # subset resolves names ignoring case and through aliases, so the vault already has those concepts.
     vault_names = {name.lower() for key, entry in vault_tags.items() for name in [key, *_strings(entry, "aliases")]}
-    for tag, concept in concepts.items():
+    for tag in concepts:
+        if _known_tag(old_dictionary, tag):
+            raise ConfigError(f"concept already in the project dictionary: {tag}; edit {PROJECT_DICTIONARY} instead")
         if tag.lower() in vault_names:
             raise ConfigError(f"concept already in the vault dictionary: {tag}; attach the vault concept instead")
-        existing = project_only.get(tag)
-        project_only[tag] = {**(cast(dict[str, Any], existing) if isinstance(existing, dict) else {}), **concept}
+    dictionary = {**old_dictionary, **concepts}
 
     mode = project_mode(project_root)
     new = {name: dict(entries) for name, entries in old.items()}
     for key, tags in documents.items():
         path = _document_path(project_root, key)
         for tag in tags:
-            if tag not in vault_tags and tag not in project_only:
+            if tag not in vault_tags and tag not in dictionary:
                 raise ConfigError(f"unknown tag {tag!r} for {key}: not in the vault or project dictionary")
         for entries in new.values():
             entries.pop(key, None)
@@ -338,11 +338,11 @@ def cmd_project_tag(project: Path, vault: Path, vault_cfg: Mapping[str, str], ch
         )
 
     # Shared mode: vault concepts enter the shared dictionary only through documents.json, so tags of local
-    # files stay local; new project-only concepts must come in through a tracked document for the same reason.
+    # files stay local; new concepts must come in through a tracked document for the same reason.
     sources = [new[DOCUMENTS]] if mode == "shared" else list(new.values())
     used = {tag for entries in sources for entry in entries.values() for tag in _strings(entry, "tags")}
     if mode == "shared":
-        shared_concepts = _project_closure(used, project_only)
+        shared_concepts = _project_closure(used, concepts)
         for tag in concepts:
             if tag not in shared_concepts:
                 raise ConfigError(
@@ -350,10 +350,8 @@ def cmd_project_tag(project: Path, vault: Path, vault_cfg: Mapping[str, str], ch
                     "shared; tag a tracked document with it, or register it in the vault first "
                     "(from inside the vault)"
                 )
-    broader = {tag for entry in project_only.values() for tag in _strings(entry, "broader")}
-    request = sorted(tag for tag in used | broader if tag in vault_tags)
-    dictionary = _subset(vault, vault_cfg, request) if request else {}
-    dictionary.update(project_only)
+    targets = used | {tag for entry in dictionary.values() for tag in _strings(entry, "broader")}
+    dictionary.update(_vault_additions(vault_tags, dictionary, targets))
     if dictionary != old_dictionary:
         _check(project_root, serialize_entries(dictionary))
 
@@ -406,7 +404,7 @@ def tag_is_known(vault: Path, cfg: Mapping[str, str], project: Path | None, tag:
         project_dictionary = _read_object(project_root / PROJECT_DICTIONARY, missing_ok=True)
     except (CliError, ConfigError, OSError, ValueError):
         return False
-    return _known_tag({**project_dictionary, **vault_dictionary}, tag)
+    return _known_tag({**vault_dictionary, **project_dictionary}, tag)
 
 
 def lookup_results(
@@ -507,7 +505,7 @@ def lookup_results(
         except (CliError, ConfigError, OSError, ValueError) as e:
             unavailable.append(f"project: {e}")
         else:
-            merged_dictionary = {**project_dictionary, **vault_dictionary}
+            merged_dictionary = {**vault_dictionary, **project_dictionary}
             if _known_tag(merged_dictionary, tag):
                 with tempfile.TemporaryDirectory() as folder:
                     dictionary_path = Path(folder) / "tag-dictionary.json"
@@ -736,16 +734,46 @@ def cmd_project_concepts(project: Path, vault: Path, cfg: Mapping[str, str]) -> 
     return 0
 
 
-def _project_closure(used: set[str], project_only: Mapping[str, Any]) -> dict[str, Any]:
-    """Project-only entries for the used tags, plus the project-only concepts above them through broader."""
+def _project_closure(used: set[str], entries: Mapping[str, Any]) -> dict[str, Any]:
+    """Entries for the used tags, plus the entries above them through broader."""
     kept: dict[str, Any] = {}
-    pending = [tag for tag in used if tag in project_only]
+    pending = [tag for tag in used if tag in entries]
     while pending:
         tag = pending.pop()
         if tag not in kept:
-            kept[tag] = project_only[tag]
-            pending += [target for target in _strings(kept[tag], "broader") if target in project_only]
+            kept[tag] = entries[tag]
+            pending += [target for target in _strings(kept[tag], "broader") if target in entries]
     return kept
+
+
+def _vault_additions(
+    vault_tags: Mapping[str, Any], dictionary: Mapping[str, Any], tags: Iterable[str]
+) -> dict[str, Any]:
+    """Vault entries for the tags the dictionary lacks, plus the vault concepts above them through broader.
+
+    The walk stops at any name the dictionary already knows. A related link survives only when its target
+    is in the dictionary or among the additions; a broader target missing from the vault is left for check.
+    """
+    added: dict[str, Any] = {}
+    pending = [tag for tag in tags if not _known_tag(dictionary, tag) and tag in vault_tags]
+    while pending:
+        tag = pending.pop()
+        if tag not in added:
+            entry = vault_tags[tag]
+            added[tag] = dict(cast(dict[str, Any], entry)) if isinstance(entry, dict) else entry  # check judges it
+            pending += [
+                target
+                for target in _strings(added[tag], "broader")
+                if target in vault_tags and not _known_tag(dictionary, target)
+            ]
+    for entry in [cast(dict[str, Any], entry) for entry in added.values() if isinstance(entry, dict)]:
+        if "related" in entry:
+            related = [target for target in _strings(entry, "related") if target in dictionary or target in added]
+            if related:
+                entry["related"] = related
+            else:
+                del entry["related"]
+    return added
 
 
 def _read_object(path: Path, missing_ok: bool = False) -> dict[str, Any]:
@@ -847,15 +875,6 @@ def _cli_json(args: list[str]) -> tuple[bool, dict[str, Any]]:
 
 def _errors(data: Mapping[str, Any]) -> str:
     return "; ".join(str(issue["message"]) for issue in data.get("issues", []) if issue.get("severity") == "error")
-
-
-def _subset(vault: Path, vault_cfg: Mapping[str, str], tags: list[str]) -> dict[str, Any]:
-    args = ["subset", *tags, "--root", str(vault), "--dictionary", vault_cfg["tagDictionary"], "--names", "kebab"]
-    ok, data = _cli_json([*args, "--json"])
-    dictionary: object = data.get("dictionary")
-    if not ok or not isinstance(dictionary, dict):
-        raise ConfigError(f"tag-ontology subset of the vault dictionary failed: {_errors(data)}")
-    return cast(dict[str, Any], dictionary)
 
 
 def _check(project_root: Path, text: str) -> None:
