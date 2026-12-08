@@ -404,7 +404,7 @@ def tag_is_known(vault: Path, cfg: Mapping[str, str], project: Path | None, tag:
         project_dictionary = _read_object(project_root / PROJECT_DICTIONARY, missing_ok=True)
     except (CliError, ConfigError, OSError, ValueError):
         return False
-    return _known_tag({**project_dictionary, **vault_dictionary}, tag)
+    return _known_tag({**vault_dictionary, **project_dictionary}, tag)
 
 
 def lookup_results(
@@ -505,7 +505,7 @@ def lookup_results(
         except (CliError, ConfigError, OSError, ValueError) as e:
             unavailable.append(f"project: {e}")
         else:
-            merged_dictionary = {**project_dictionary, **vault_dictionary}
+            merged_dictionary = {**vault_dictionary, **project_dictionary}
             if _known_tag(merged_dictionary, tag):
                 with tempfile.TemporaryDirectory() as folder:
                     dictionary_path = Path(folder) / "tag-dictionary.json"

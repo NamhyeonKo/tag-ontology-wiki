@@ -1248,7 +1248,8 @@ def test_lookup_merges_vault_then_project_results_sorted_by_path(
     }
     calls = read_json(calls_path)
     project_call = next(call for call in calls if call["args"][call["args"].index("--root") + 1] == str(project))
-    assert project_call["dictionary"] == {**project_dictionary, **current_vault_dictionary}
+    assert project_call["dictionary"] == {**current_vault_dictionary, **project_dictionary}
+    assert project_call["dictionary"]["used"] == project_entry
     assert project_call["tags_files"] == [str(project / ".tow" / "documents.json")]
     assert "--exclude" in project_call["args"] and "docs/private" in project_call["args"]
     assert snapshot(project) == before_project
