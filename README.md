@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" alt="TOW — Tag Ontology for Wiki" width="128" height="128">
+</p>
+
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
