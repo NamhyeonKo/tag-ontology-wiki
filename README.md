@@ -18,9 +18,20 @@ An agent skill plugin for working across an Obsidian vault and a coding project:
 
 ## Why TOW?
 
-TOW began as a way to automate Inbox organization in my PARA-based Obsidian vault. I wanted to keep the knowledge I had written and reviewed while using the same documents with AI agents for search and maintenance.
+Instead of chunking or rewriting documents for AI retrieval, the Tag Ontology ecosystem indexes only the **map**—concept tags, aliases, descriptions, and their hierarchy—so humans and AI agents share the exact same navigation index while keeping original notes intact. Read the full [Philosophy](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md).
 
-I was concerned that extracting and restructuring source material with an LLM could change the author's intent and context. The goal was to accumulate and use knowledge while preserving the original documents and their existing organization. From Inbox organization, TOW grew to include search, tag management, and integration with external projects.
+TOW began as a way to automate Inbox organization in a PARA-based Obsidian vault without letting an LLM alter the author's intent or rewrite prose. From Inbox organization, it grew into a set of agent skills for concept-first search, dictionary maintenance, and cross-project integration.
+
+## Role in the Ecosystem
+
+TOW is the **AI agent client** of the Tag Ontology ecosystem—giving Claude Code, Codex, and Google Antigravity deterministic search and safe metadata/dictionary workflows over the same tag dictionary you visualize in Obsidian and VS Code.
+
+| Repository | Role |
+| --- | --- |
+| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | Shared core library, CLI, and `@tag-ontology/ui` browser graph engine |
+| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) for vault tag management and interactive graphs |
+| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX extension for project docs and connected Obsidian vaults |
+| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(this repo)* | **TOW agent skills for Claude Code, Codex, and Google Antigravity** |
 
 ## Overview
 
@@ -34,16 +45,16 @@ Choose PARA during setup or keep your own folders. Ordinary search/body work nee
 
 TOW installs twelve workflows into your local agent host. Vault-only workflows manage notes in Obsidian; from a project, `tow-query` searches the connected vault and current project, and `tow-send-vault` creates a new vault note from selected content after approval. Project tags and hashes are stored in project `.tow/` metadata; project documents are not edited.
 
-The package contains skills, shared conventions, and the Python helper [`scripts/tow.py`](scripts/tow.py). That helper checks classification rules and calls the [`tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) npm CLI for note parsing, tag queries, and dictionary validation/changes. Your agent host supplies the model and file tools.
+The package contains skills, shared conventions, and the Python helper [`scripts/tow.py`](scripts/tow.py). That helper checks classification rules and calls the [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) npm CLI for note parsing, tag queries, and dictionary validation/changes. Your agent host supplies the model and file tools.
 
-TOW uses the Tag Ontology CLI to query tags and validate/manage dictionaries. Install the [Tag Ontology plugin for Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) ([community plugin page](https://community.obsidian.md/plugins/tag-ontology)) alongside TOW to visually explore the tag hierarchy and relationships you manage in a graph.
+Pair TOW with the [Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology) or [VS Code extension](https://github.com/NamhyeonKo/vscode-tag-ontology) to visually explore and edit the same tag hierarchy in interactive graphs.
 
 ```text
-tag-ontology@0.3.2        dictionary checks, queries, edits, note parsing
+tag-ontology CLI          dictionary checks, queries, edits, note parsing
       ▲  npx tag-ontology … --json
-tow (this plugin)         vault convention checks, skills
+tow (this plugin)         vault convention checks, agent skills
       ▲  Claude Code / Codex / Antigravity
-your Obsidian vault
+your Obsidian vault & coding projects
 ```
 
 ## Skills
