@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/icon.png" alt="TOW — Tag Ontology for Wiki" width="128" height="128">
+</p>
+
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
@@ -14,9 +18,20 @@ Obsidian vault와 코딩 프로젝트를 연결해 개념으로 검색하고, pr
 
 ## 왜 TOW를 만들었나요?
 
-TOW는 제가 사용하던 PARA 기반 Obsidian에서 Inbox 정리를 자동화하면서 시작했습니다. 사람이 직접 작성하고 검토한 지식을 유지하면서, 같은 문서를 AI 에이전트와 함께 검색하고 관리할 방법이 필요했습니다.
+Tag Ontology 생태계는 문서를 청크로 자르거나 원문을 고쳐 쓰지 않고, **지도(개념 태그, 별칭, 설명, 계층 관계)**만 색인해 사람과 AI 에이전트가 같은 지도를 공유하는 것을 목표로 합니다([생태계 철학 보기](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md)).
 
-LLM이 원문에서 내용을 추출하고 재구성하는 과정에서는 작성자의 의도와 맥락이 달라질 수 있다고 보았습니다. 원문과 기존 분류 구조를 유지한 채 지식을 축적하고 활용하는 것을 목표로 삼았고, Inbox 정리에서 검색·태그 관리·외부 프로젝트 연동으로 확장했습니다.
+TOW는 PARA 기반 Obsidian 볼트의 Inbox 정리를 자동화하면서 시작했습니다. LLM이 원문을 재작성해 작성자의 의도와 맥락을 훼손하지 않도록 원문과 기존 구조를 보존한 채 지식을 검색·관리하고, 외부 코딩 프로젝트와 연결하는 에이전트 스킬로 확장했습니다.
+
+## 생태계에서의 역할
+
+TOW는 Tag Ontology 생태계의 **AI 에이전트 클라이언트**로, Obsidian·VS Code에서 시각화하는 것과 같은 태그 사전 위에서 Claude Code·Codex·Google Antigravity가 결정론적 검색과 안전한 메타데이터/사전 작업을 수행하게 합니다.
+
+| 저장소 | 역할 |
+| --- | --- |
+| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | 공유 코어 라이브러리, CLI, `@tag-ontology/ui` 브라우저 그래프 엔진 |
+| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian 플러그인 (데스크톱·모바일) — 볼트 태그 관리 및 인터랙티브 그래프 |
+| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX 확장 — 프로젝트 문서 및 연결된 Obsidian 볼트 지원 |
+| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(이 저장소)* | **Claude Code · Codex · Google Antigravity용 TOW 에이전트 스킬** |
 
 ## 개요
 
@@ -30,16 +45,16 @@ LLM이 원문에서 내용을 추출하고 재구성하는 과정에서는 작�
 
 TOW는 로컬 에이전트 호스트에 열두 가지 작업 절차를 설치합니다. vault 전용 작업은 Obsidian 노트를 관리하며, 프로젝트에서는 `tow-query`가 연결된 vault와 현재 프로젝트를 검색하고 `tow-send-vault`가 승인 후 선택한 내용을 새 vault 노트로 만듭니다. 프로젝트 태그와 해시는 프로젝트 `.tow/` 메타데이터에 저장하며 프로젝트 문서는 수정하지 않습니다.
 
-패키지는 스킬·공통 규약·Python helper인 [`scripts/tow.py`](../scripts/tow.py)로 구성됩니다. helper는 분류 규칙을 검사하고, [`tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) npm CLI를 호출해 노트 파싱·태그 조회·사전 검증과 변경을 처리합니다. 모델과 파일 도구는 에이전트 호스트가 제공합니다.
+패키지는 스킬·공통 규약·Python helper인 [`scripts/tow.py`](../scripts/tow.py)로 구성됩니다. helper는 분류 규칙을 검사하고, [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) npm CLI를 호출해 노트 파싱·태그 조회·사전 검증과 변경을 처리합니다. 모델과 파일 도구는 에이전트 호스트가 제공합니다.
 
-TOW는 Tag Ontology의 CLI를 활용해 태그를 조회하고 사전을 검증·관리합니다. [Obsidian용 Tag Ontology 플러그인](https://github.com/NamhyeonKo/obsidian-tag-ontology)([커뮤니티 플러그인 페이지](https://community.obsidian.md/plugins/tag-ontology))을 함께 설치하면, 관리한 태그의 계층과 관계를 그래프로 시각적으로 확인할 수 있습니다.
+[Obsidian 플러그인](https://github.com/NamhyeonKo/obsidian-tag-ontology)이나 [VS Code 확장](https://github.com/NamhyeonKo/vscode-tag-ontology)을 함께 사용하면, TOW로 관리하는 같은 태그 계층을 인터랙티브 그래프로 시각화하고 편집할 수 있습니다.
 
 ```text
-tag-ontology@0.3.2        사전 검증·조회·변경, 노트 파싱
+tag-ontology CLI          사전 검증·조회·변경, 노트 파싱
       ▲  npx tag-ontology … --json
-tow (이 플러그인)          vault 규약 검사, 스킬
+tow (이 플러그인)          vault 규약 검사, 에이전트 스킬
       ▲  Claude Code / Codex / Antigravity
-사용자의 Obsidian vault
+사용자의 Obsidian vault & 코딩 프로젝트
 ```
 
 ## 스킬
