@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/icon.png" alt="TOW — Tag Ontology for Wiki" width="128" height="128">
+</p>
+
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
@@ -12,11 +16,22 @@ Un plugin de compétences pour agents qui relie un coffre Obsidian à un projet 
 
 > **Version :** 0.5.10.
 
-## Pourquoi avoir créé TOW ?
+## Pourquoi TOW ?
 
-TOW est né de l'automatisation du classement de l'Inbox dans mon coffre Obsidian organisé selon PARA. Je souhaitais conserver les connaissances que j'avais rédigées et relues, tout en utilisant ces mêmes documents avec des agents IA pour la recherche et la gestion.
+Plutôt que de découper ou de réécrire les documents pour la recherche par IA, l'écosystème Tag Ontology indexe uniquement la **carte** — tags conceptuels, alias, descriptions et leur hiérarchie — (« indexer la carte, pas le texte ») afin que les humains et les agents IA partagent exactement le même index de navigation tout en laissant les notes originales intactes. Lisez la [Philosophie](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md) complète.
 
-Je craignais que l'extraction et la restructuration du contenu original par un LLM puissent altérer l'intention et le contexte de son auteur. L'objectif était d'accumuler et d'utiliser des connaissances en préservant les documents originaux et leur structure de classement. À partir du classement de l'Inbox, TOW s'est étendu à la recherche, à la gestion des tags et à l'intégration avec des projets externes.
+TOW est né pour automatiser le classement de l'Inbox dans un coffre Obsidian basé sur PARA sans laisser un LLM altérer l'intention de l'auteur ni réécrire la prose. À partir du classement de l'Inbox, il est devenu un ensemble de compétences pour agents dédié à la recherche par concepts, à la maintenance du dictionnaire et à l'intégration entre projets.
+
+## Rôle dans l'écosystème
+
+TOW est le **client d'agent IA** de l'écosystème Tag Ontology — offrant à Claude Code, Codex et Google Antigravity une recherche déterministe et des workflows sûrs de métadonnées et de dictionnaire sur le même dictionnaire de tags que celui que vous visualisez dans Obsidian et VS Code.
+
+| Dépôt | Rôle |
+| --- | --- |
+| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | Bibliothèque principale partagée, CLI et moteur de graphe navigateur `@tag-ontology/ui` |
+| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Plugin Obsidian (bureau et mobile) pour la gestion des tags du coffre et les graphes interactifs |
+| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | Extension VS Code / Open VSX pour les documents de projet et les coffres Obsidian connectés |
+| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(ce dépôt)* | **Compétences d'agent TOW pour Claude Code, Codex et Google Antigravity** |
 
 ## Présentation
 
@@ -30,16 +45,16 @@ Choisissez PARA lors de la configuration ou conservez vos propres dossiers. La r
 
 TOW installe douze workflows dans l'environnement local de votre agent. Les workflows réservés au coffre gèrent les notes Obsidian ; depuis un projet, `tow-query` recherche à la fois dans le coffre connecté et dans le projet actuel, et `tow-send-vault` crée une nouvelle note dans le coffre avec le contenu sélectionné après votre approbation. Les tags et empreintes du projet sont stockés dans les métadonnées `.tow/` du projet ; les documents du projet ne sont pas modifiés.
 
-Le paquet contient des compétences, des conventions partagées et l'utilitaire Python [`scripts/tow.py`](../scripts/tow.py). Cet utilitaire vérifie les règles de classification et appelle la CLI npm [`tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) pour analyser les notes, interroger les tags et valider ou modifier le dictionnaire. L'environnement de votre agent fournit le modèle et les outils de gestion de fichiers.
+Le paquet contient des compétences, des conventions partagées et l'utilitaire Python [`scripts/tow.py`](../scripts/tow.py). Cet utilitaire vérifie les règles de classification et appelle la CLI npm [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) pour analyser les notes, interroger les tags et valider ou modifier le dictionnaire. L'environnement de votre agent fournit le modèle et les outils de gestion de fichiers.
 
-TOW utilise la CLI Tag Ontology pour interroger les tags et valider ou gérer les dictionnaires. Installez le [plugin Tag Ontology pour Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) ([page du plugin communautaire](https://community.obsidian.md/plugins/tag-ontology)) avec TOW pour explorer visuellement, dans un graphe, la hiérarchie des tags et les relations que vous gérez.
+Associez TOW au [plugin Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) ou à l'[extension VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology) pour explorer visuellement et éditer la même hiérarchie de tags dans des graphes interactifs.
 
 ```text
-tag-ontology@0.3.2        vérifications du dictionnaire, requêtes, modifications, analyse des notes
+tag-ontology CLI          vérifications du dictionnaire, requêtes, modifications, analyse des notes
       ▲  npx tag-ontology … --json
-tow (ce plugin)           vérifications des conventions du coffre, compétences
+tow (ce plugin)           vérifications des conventions du coffre, compétences d'agent
       ▲  Claude Code / Codex / Antigravity
-votre coffre Obsidian
+votre coffre Obsidian et vos projets de développement
 ```
 
 ## Compétences

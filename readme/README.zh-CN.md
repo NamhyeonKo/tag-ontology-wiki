@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/icon.png" alt="TOW — Tag Ontology for Wiki" width="128" height="128">
+</p>
+
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
@@ -14,9 +18,20 @@
 
 ## 为什么创建 TOW？
 
-TOW 起初是为了自动整理我使用的基于 PARA 的 Obsidian vault 中的 Inbox。我希望保留自己编写和审核过的知识，同时与 AI 智能体一起搜索和管理同一批文档。
+Tag Ontology 生态系统的理念是“索引地图，而非文本”（Index the map, not the text）：不对文档进行切分或改写以适配 AI 检索，而是仅对**地图**（概念标签、别名、描述及其层级关系）建立索引，使人与 AI 智能体共享同一套导航索引，同时保持原始笔记完好无损。详见完整的[生态哲学](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md)。
 
-我担心，使用 LLM 从原文中提取内容并重新组织时，可能会改变作者的意图和上下文。因此，我希望在保留原始文档和既有分类结构的同时积累和运用知识。TOW 也从 Inbox 整理逐步扩展到搜索、标签管理和外部项目集成。
+TOW 起初是为了自动整理基于 PARA 的 Obsidian vault 中的 Inbox，避免由 LLM 改写正文而改变作者的意图与上下文。在此基础上，它逐步发展为一套兼顾概念优先检索、词典维护与跨项目集成的智能体技能。
+
+## 在生态系统中的角色
+
+TOW 是 Tag Ontology 生态系统中的**AI 智能体客户端**——让 Claude Code、Codex 和 Google Antigravity 能够基于你在 Obsidian 和 VS Code 中可视化的同一份标签词典，执行确定性检索和安全的元数据／词典工作流。
+
+| 仓库 | 角色 |
+| --- | --- |
+| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | 共享核心库、CLI 与 `@tag-ontology/ui` 浏览器图谱引擎 |
+| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian 插件（桌面端与移动端），用于 vault 标签管理与交互式图谱 |
+| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX 扩展，用于项目文档与已连接的 Obsidian vault |
+| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *（本仓库）* | **面向 Claude Code、Codex 与 Google Antigravity 的 TOW 智能体技能** |
 
 ## 概述
 
@@ -30,16 +45,16 @@ TOW 起初是为了自动整理我使用的基于 PARA 的 Obsidian vault 中的
 
 TOW 为本地智能体宿主安装十二项工作流程。vault 专用流程管理 Obsidian 笔记；在项目中，`tow-query` 会同时搜索已连接的 vault 和当前项目，`tow-send-vault` 则在批准后将选定内容创建为新的 vault 笔记。项目标签和哈希保存在项目 `.tow/` 元数据中，不会修改项目文档。
 
-插件包含技能、共享约定和 Python 辅助脚本 [`scripts/tow.py`](../scripts/tow.py)。该脚本检查分类规则，并调用 [`tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) npm CLI 来解析笔记、查询标签及验证或修改词典。模型和文件工具由智能体宿主提供。
+插件包含技能、共享约定和 Python 辅助脚本 [`scripts/tow.py`](../scripts/tow.py)。该脚本检查分类规则，并调用 [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) npm CLI 来解析笔记、查询标签及验证或修改词典。模型和文件工具由智能体宿主提供。
 
-TOW 使用 Tag Ontology CLI 查询标签并验证、管理词典。同时安装 [Obsidian 的 Tag Ontology 插件](https://github.com/NamhyeonKo/obsidian-tag-ontology)（[社区插件页面](https://community.obsidian.md/plugins/tag-ontology)），即可通过图谱直观查看所管理标签的层级和关系。
+将 TOW 与 [Obsidian 插件](https://github.com/NamhyeonKo/obsidian-tag-ontology)或 [VS Code 扩展](https://github.com/NamhyeonKo/vscode-tag-ontology)配合使用，即可在交互式图谱中直观探索和编辑同一套标签层级。
 
 ```text
-tag-ontology@0.3.2        词典检查、查询、编辑和笔记解析
+tag-ontology CLI          词典检查、查询、编辑和笔记解析
       ▲  npx tag-ontology … --json
-tow（本插件）             vault 约定检查、技能
+tow（本插件）             vault 约定检查、智能体技能
       ▲  Claude Code / Codex / Antigravity
-你的 Obsidian vault
+你的 Obsidian vault 与编码项目
 ```
 
 ## 技能
