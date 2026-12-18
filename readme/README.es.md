@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/icon.png" alt="TOW — Tag Ontology for Wiki" width="128" height="128">
+</p>
+
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
@@ -12,11 +16,22 @@ Un plugin de habilidades para agentes que conecta una bóveda de Obsidian con un
 
 > **Versión:** 0.5.10.
 
-## ¿Por qué creé TOW?
+## ¿Por qué TOW?
 
-TOW nació para automatizar la organización del Inbox de mi bóveda de Obsidian basada en PARA. Quería conservar el conocimiento que había escrito y revisado, y utilizar esos mismos documentos con agentes de IA para buscar y gestionar la información.
+En lugar de fragmentar o reescribir documentos para la recuperación con IA, el ecosistema Tag Ontology indexa únicamente el **mapa** —etiquetas conceptuales, alias, descripciones y su jerarquía— («indexa el mapa, no el texto») para que las personas y los agentes de IA compartan exactamente el mismo índice de navegación manteniendo intactas las notas originales. Lee la [Filosofía](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md) completa.
 
-Me preocupaba que extraer y reestructurar el contenido original con un LLM pudiera alterar la intención y el contexto de su autor. El objetivo era acumular y utilizar conocimiento conservando los documentos originales y su estructura de clasificación. A partir de la organización del Inbox, TOW se amplió para incluir búsquedas, gestión de etiquetas e integración con proyectos externos.
+TOW nació para automatizar la organización del Inbox en una bóveda de Obsidian basada en PARA sin permitir que un LLM altere la intención del autor ni reescriba su prosa. Desde la organización del Inbox, creció hasta convertirse en un conjunto de habilidades para agentes orientadas a la búsqueda por conceptos, el mantenimiento del diccionario y la integración entre proyectos.
+
+## Papel en el ecosistema
+
+TOW es el **cliente de agentes de IA** del ecosistema Tag Ontology: ofrece a Claude Code, Codex y Google Antigravity búsqueda determinista y flujos seguros de metadatos y diccionario sobre el mismo diccionario de etiquetas que visualizas en Obsidian y VS Code.
+
+| Repositorio | Papel |
+| --- | --- |
+| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | Biblioteca principal compartida, CLI y motor de grafos en navegador `@tag-ontology/ui` |
+| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Plugin de Obsidian (escritorio y móvil) para gestión de etiquetas de la bóveda y grafos interactivos |
+| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | Extensión de VS Code / Open VSX para documentos de proyecto y bóvedas de Obsidian conectadas |
+| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(este repositorio)* | **Habilidades de agente TOW para Claude Code, Codex y Google Antigravity** |
 
 ## Descripción general
 
@@ -30,16 +45,16 @@ Elige PARA durante la configuración o conserva tus propias carpetas. Las búsqu
 
 TOW instala doce flujos de trabajo en el entorno local de tu agente. Los flujos exclusivos de la bóveda gestionan notas de Obsidian; desde un proyecto, `tow-query` busca tanto en la bóveda conectada como en el proyecto actual, y `tow-send-vault` crea una nota nueva en la bóveda con el contenido seleccionado tras tu aprobación. Las etiquetas y los hashes del proyecto se guardan en los metadatos `.tow/` del proyecto; los documentos del proyecto no se modifican.
 
-El paquete contiene habilidades, convenciones compartidas y el auxiliar de Python [`scripts/tow.py`](../scripts/tow.py). Este auxiliar comprueba las reglas de clasificación y llama a la CLI de npm [`tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) para analizar notas, consultar etiquetas y validar o modificar el diccionario. El entorno de tu agente proporciona el modelo y las herramientas de archivos.
+El paquete contiene habilidades, convenciones compartidas y el auxiliar de Python [`scripts/tow.py`](../scripts/tow.py). Este auxiliar comprueba las reglas de clasificación y llama a la CLI de npm [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) para analizar notas, consultar etiquetas y validar o modificar el diccionario. El entorno de tu agente proporciona el modelo y las herramientas de archivos.
 
-TOW utiliza la CLI de Tag Ontology para consultar etiquetas y validar o gestionar diccionarios. Instala el [plugin Tag Ontology para Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) ([página del plugin de la comunidad](https://community.obsidian.md/plugins/tag-ontology)) junto con TOW para explorar visualmente, en un grafo, la jerarquía de etiquetas y las relaciones que gestionas.
+Combina TOW con el [plugin de Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) o la [extensión de VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology) para explorar y editar visualmente la misma jerarquía de etiquetas en grafos interactivos.
 
 ```text
-tag-ontology@0.3.2        comprobaciones del diccionario, consultas, ediciones, análisis de notas
+tag-ontology CLI          comprobaciones del diccionario, consultas, ediciones, análisis de notas
       ▲  npx tag-ontology … --json
-tow (este plugin)         comprobaciones de las convenciones de la bóveda, habilidades
+tow (este plugin)         comprobaciones de las convenciones de la bóveda, habilidades de agente
       ▲  Claude Code / Codex / Antigravity
-tu bóveda de Obsidian
+tu bóveda de Obsidian y proyectos de programación
 ```
 
 ## Habilidades
