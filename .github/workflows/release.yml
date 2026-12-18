@@ -15,8 +15,9 @@ on:
         description: Release title
         required: true
       notes:
-        description: Release notes (Markdown)
-        required: true
+        description: Release notes (Markdown); leave empty to extract from CHANGELOG.md
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,6 +50,29 @@ jobs:
           TITLE: ${{ inputs.title }}
           NOTES: ${{ inputs.notes }}
         run: |
-          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
+          if [ -n "$NOTES" ]; then
+            printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
+          else
+            python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          version = os.environ["VERSION"]
+          prefixes = (f"## {version}", f"## v{version}")
+          parts = re.split(r"\r?\n(?=## )", text)
+          section = next(
+              (
+                  p for p in parts
+                  if any(p.startswith(f"{pref} — ") or p.startswith(f"{pref}\n") or p.startswith(f"{pref}\r\n") for pref in prefixes)
+              ),
+              "",
+          )
+          body = section[section.index("\n") + 1:].strip() if "\n" in section else ""
+          if not body:
+              raise SystemExit(f"::error::No release notes provided and no ## {version} section found in CHANGELOG.md")
+          Path(os.environ["RUNNER_TEMP"], "notes.md").write_text(body + "\n", encoding="utf-8")
+          PY
+          fi
           gh release create "v$VERSION" "$RUNNER_TEMP"/dist/* --draft \
             --target "$(cat "$RUNNER_TEMP/target")" --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"
