@@ -361,6 +361,6 @@ This session could not access authenticated portals: computer-use inventory retu
 - Purpose: search/check local Obsidian notes, suggest concept tags, and reconcile the dictionary after the user's selection/approval.
 - Requirements: local vault access, Python 3.10+, Node.js 22.18+, and the pinned npm CLI.
 - Data behavior: the agent host processes the notes it opens; TOW has no hosted backend. npm fetches the CLI. File access and any elevated command approval remain controlled by the host.
-- Source/website: `https://github.com/NamhyeonKo/tag-ontology-wiki`; support: the repository's Issues page; license MIT.
+- Source/website: `https://github.com/NamhyeonKo/tag-ontology-wiki`; support: the repository's Issues page; license Apache-2.0.
 - Artwork: `assets/icon.png` (512x512 PNG) and editable `assets/icon.svg`.
 - No MCP server, hooks, embedded credentials, demo account, or invented business/contact identity is included. Skills-only submission does not require the MCP-specific review cases or demo recording; portal requirements must still be checked.
