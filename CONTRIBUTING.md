@@ -81,4 +81,4 @@ When a release changes `tow search` or `tow-query`, run these requests on at lea
 
 ## License
 
-Contributions are made under the repository's [MIT license](LICENSE).
+Contributions are made under the repository's [Apache License 2.0](LICENSE).

@@ -3,7 +3,7 @@ name = "tag-ontology-wiki"
 version = "0.6.0"
 description = "TOW: content-preserving workflows across an Obsidian vault and coding projects."
 readme = "README.md"
-license = "MIT"
+license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = []
 

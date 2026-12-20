@@ -197,4 +197,4 @@ TOW is free and open source. If it saves you time, you can [buy me a coffee](htt
 
 ## License
 
-[MIT](LICENSE)
+[Apache-2.0](LICENSE)
