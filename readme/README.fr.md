@@ -197,4 +197,4 @@ TOW est gratuit et open source. S'il vous fait gagner du temps, vous pouvez [m'o
 
 ## Licence
 
-[MIT](../LICENSE)
+[Apache-2.0](../LICENSE)
