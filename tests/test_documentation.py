@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -80,3 +81,13 @@ def test_tow_query_runs_one_search_and_opens_few_notes() -> None:
     assert "open at most five notes" in text
     assert "until one is confirmed" in text
     assert "of every note you report as meeting them" in text
+
+
+def test_every_readme_edition_names_the_released_version() -> None:
+    version = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+    for path in [ROOT / "README.md", *sorted((ROOT / "readme").glob("README.*.md"))]:
+        text = path.read_text(encoding="utf-8")
+        named = set(re.findall(r"\b0\.\d+\.\d+\b", text.split("\n## ", 1)[0])) | set(
+            re.findall(r"TOW (\d+\.\d+\.\d+)", text)
+        )
+        assert named == {version}, f"{path.name}: {sorted(named)}"

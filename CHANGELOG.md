@@ -8,7 +8,7 @@ All notable changes to **Tag Ontology Wiki (TOW)** are documented in this file.
 
 ### Changed & Performance
 
-- **Same core as the editors:** The helper now runs `tag-ontology` 0.7.0 instead of 0.3.2, the version the Obsidian plugin and the VS Code extension use. Commands, settings and vault files are unchanged. The first run downloads the new version from npm.
+- **Same core as the editors:** The helper now runs `tag-ontology` 0.7.0 instead of 0.3.2, the version the Obsidian plugin and the VS Code extension use. Commands, settings and vault files are unchanged; `tow ontology scan --json` additionally lists each note's `links`. The first run downloads the new version from npm.
 
 [Full changelog](https://github.com/tag-ontology/tag-ontology-wiki/compare/v0.6.0...v0.6.1)
 

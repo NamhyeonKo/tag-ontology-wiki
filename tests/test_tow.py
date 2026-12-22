@@ -495,7 +495,7 @@ def test_workflow_root_folders_reject_nested_paths(key: str, value: str) -> None
 # tag-ontology arguments
 
 
-def test_default_cli_is_pinned_to_tag_ontology_0_3_0() -> None:
+def test_default_cli_is_pinned_to_an_exact_version() -> None:
     assert tow_core.DEFAULT_CLI == "npx --yes tag-ontology@0.7.0"
 
 
