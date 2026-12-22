@@ -18,7 +18,7 @@
 
 ## 为什么创建 TOW？
 
-Tag Ontology 生态系统的理念是“索引地图，而非文本”（Index the map, not the text）：不对文档进行切分或改写以适配 AI 检索，而是仅对**地图**（概念标签、别名、描述及其层级关系）建立索引，使人与 AI 智能体共享同一套导航索引，同时保持原始笔记完好无损。详见完整的[生态哲学](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md)。
+Tag Ontology 生态系统的理念是“人与 AI 用同一份索引，找到该读的书，而不是答案的碎片”：不对文档进行切分或改写以适配 AI 检索，而是仅对**地图**（概念标签、别名、描述及其层级关系）建立索引，使人与 AI 智能体共享同一套导航索引，同时保持原始笔记完好无损。详见完整的[生态哲学](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md)。
 
 TOW 起初是为了自动整理基于 PARA 的 Obsidian vault 中的 Inbox，避免由 LLM 改写正文而改变作者的意图与上下文。在此基础上，它逐步发展为一套兼顾概念优先检索、词典维护与跨项目集成的智能体技能。
 

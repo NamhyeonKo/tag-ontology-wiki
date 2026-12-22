@@ -18,7 +18,7 @@ An agent skill plugin for working across an Obsidian vault and a coding project:
 
 ## Why TOW?
 
-Instead of chunking or rewriting documents for AI retrieval, the Tag Ontology ecosystem indexes only the **map**—concept tags, aliases, descriptions, and their hierarchy—so humans and AI agents share the exact same navigation index while keeping original notes intact. Read the full [Philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md).
+**One index for people and AI to find the right book, not a snippet.** Instead of chunking or rewriting documents for AI retrieval, the Tag Ontology ecosystem indexes only the **map**—concept tags, aliases, descriptions, and their hierarchy—so humans and AI agents share the exact same navigation index while keeping original notes intact. Read the full [Philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md).
 
 TOW began as a way to automate Inbox organization in a PARA-based Obsidian vault without letting an LLM alter the author's intent or rewrite prose. From Inbox organization, it grew into a set of agent skills for concept-first search, dictionary maintenance, and cross-project integration.
 

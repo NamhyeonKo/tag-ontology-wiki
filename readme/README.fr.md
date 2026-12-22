@@ -18,7 +18,7 @@ Un plugin de compétences pour agents qui relie un coffre Obsidian à un projet 
 
 ## Pourquoi TOW ?
 
-Plutôt que de découper ou de réécrire les documents pour la recherche par IA, l'écosystème Tag Ontology indexe uniquement la **carte** — tags conceptuels, alias, descriptions et leur hiérarchie — (« indexer la carte, pas le texte ») afin que les humains et les agents IA partagent exactement le même index de navigation tout en laissant les notes originales intactes. Lisez la [Philosophie](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) complète.
+**Un même index pour que les humains et l'IA trouvent le bon livre, pas un extrait.** Plutôt que de découper ou de réécrire les documents pour la recherche par IA, l'écosystème Tag Ontology indexe uniquement la **carte** — tags conceptuels, alias, descriptions et leur hiérarchie — afin que les humains et les agents IA partagent exactement le même index de navigation tout en laissant les notes originales intactes. Lisez la [Philosophie](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) complète.
 
 TOW est né pour automatiser le classement de l'Inbox dans un coffre Obsidian basé sur PARA sans laisser un LLM altérer l'intention de l'auteur ni réécrire la prose. À partir du classement de l'Inbox, il est devenu un ensemble de compétences pour agents dédié à la recherche par concepts, à la maintenance du dictionnaire et à l'intégration entre projets.
 
