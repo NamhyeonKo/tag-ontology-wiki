@@ -10,8 +10,8 @@
     "name": "NamhyeonKo",
     "url": "https://github.com/NamhyeonKo"
   },
-  "homepage": "https://github.com/NamhyeonKo/tag-ontology-wiki",
-  "repository": "https://github.com/NamhyeonKo/tag-ontology-wiki",
+  "homepage": "https://github.com/tag-ontology/tag-ontology-wiki",
+  "repository": "https://github.com/tag-ontology/tag-ontology-wiki",
   "license": "Apache-2.0",
   "keywords": ["obsidian", "llm-wiki", "tags", "ontology", "para", "knowledge-management"]
 }

@@ -11,27 +11,27 @@ TOW는 Claude Code, Codex, Google Antigravity에 열두 개의 스킬을 추가�
 **Claude Code — Claude Code 세션 안에서 실행하세요:**
 
 ```text
-/plugin install tow --marketplace NamhyeonKo/tag-ontology-wiki
+/plugin install tow --marketplace tag-ontology/tag-ontology-wiki
 ```
 
 Claude Code 2.1.275 미만 버전에서는 아래 두 명령을 대신 사용하세요:
 
 ```text
-/plugin marketplace add NamhyeonKo/tag-ontology-wiki
+/plugin marketplace add tag-ontology/tag-ontology-wiki
 /plugin install tow@tag-ontology-wiki
 ```
 
 **Codex — 터미널에서 실행하세요:**
 
 ```bash
-codex plugin marketplace add NamhyeonKo/tag-ontology-wiki --ref main
+codex plugin marketplace add tag-ontology/tag-ontology-wiki --ref main
 codex plugin add tow@tag-ontology-wiki --json
 ```
 
 **Antigravity — 터미널에서 실행하세요:**
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 설치 후 새 호스트 세션을 시작하세요. 볼트 유지 관리를 하려면 Obsidian 볼트를 워크스페이스로 엽니다. 크로스 프로젝트 작업을 하려면 프로젝트를 워크스페이스로 열고 아래 안내에 따라 볼트를 연결하세요. TOW는 개인 볼트 경로를 프로젝트 메타데이터에 저장하지 않습니다. TOW의 보장 범위는 자체 워크플로와 명령에 한정되며 임의의 셸 명령에는 적용되지 않습니다. 셸은 파일 도구 규칙을 우회할 수 있으므로, 프로세스 수준의 강제 경계는 호스트 샌드박싱이나 OS 권한이 담당합니다.
@@ -273,7 +273,7 @@ codex plugin list --json
 ### Antigravity
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 agy plugin list --json
 ```
 

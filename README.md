@@ -5,9 +5,9 @@
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/NamhyeonKo/tag-ontology-wiki?label=stars"></a>
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/NamhyeonKo/tag-ontology-wiki?label=release"></a>
-  <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/NamhyeonKo/tag-ontology-wiki?label=license"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/tag-ontology/tag-ontology-wiki?label=stars"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/tag-ontology/tag-ontology-wiki?label=release"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/tag-ontology/tag-ontology-wiki?label=license"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="readme/README.ko.md">한국어</a> · <a href="readme/README.zh-CN.md">简体中文</a> · <a href="readme/README.zh-TW.md">繁體中文</a> · <a href="readme/README.ja.md">日本語</a> · <a href="readme/README.es.md">Español</a> · <a href="readme/README.fr.md">Français</a></p>
@@ -18,7 +18,7 @@ An agent skill plugin for working across an Obsidian vault and a coding project:
 
 ## Why TOW?
 
-Instead of chunking or rewriting documents for AI retrieval, the Tag Ontology ecosystem indexes only the **map**—concept tags, aliases, descriptions, and their hierarchy—so humans and AI agents share the exact same navigation index while keeping original notes intact. Read the full [Philosophy](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md).
+Instead of chunking or rewriting documents for AI retrieval, the Tag Ontology ecosystem indexes only the **map**—concept tags, aliases, descriptions, and their hierarchy—so humans and AI agents share the exact same navigation index while keeping original notes intact. Read the full [Philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md).
 
 TOW began as a way to automate Inbox organization in a PARA-based Obsidian vault without letting an LLM alter the author's intent or rewrite prose. From Inbox organization, it grew into a set of agent skills for concept-first search, dictionary maintenance, and cross-project integration.
 
@@ -28,10 +28,10 @@ TOW is the **AI agent client** of the Tag Ontology ecosystem—giving Claude Cod
 
 | Repository | Role |
 | --- | --- |
-| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | Shared core library, CLI, and `@tag-ontology/ui` browser graph engine |
-| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) for vault tag management and interactive graphs |
-| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX extension for project docs and connected Obsidian vaults |
-| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(this repo)* | **TOW agent skills for Claude Code, Codex, and Google Antigravity** |
+| [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) | Shared core library, CLI, and `@tag-ontology/ui` browser graph engine |
+| [`obsidian-tag-ontology`](https://github.com/tag-ontology/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) for vault tag management and interactive graphs |
+| [`vscode-tag-ontology`](https://github.com/tag-ontology/vscode-tag-ontology) | VS Code / Open VSX extension for project docs and connected Obsidian vaults |
+| **[`tag-ontology-wiki`](https://github.com/tag-ontology/tag-ontology-wiki)** *(this repo)* | **TOW agent skills for Claude Code, Codex, and Google Antigravity** |
 
 ## Overview
 
@@ -45,9 +45,9 @@ Choose PARA during setup or keep your own folders. Ordinary search/body work nee
 
 TOW installs twelve workflows into your local agent host. Vault-only workflows manage notes in Obsidian; from a project, `tow-query` searches the connected vault and current project, and `tow-send-vault` creates a new vault note from selected content after approval. Project tags and hashes are stored in project `.tow/` metadata; project documents are not edited.
 
-The package contains skills, shared conventions, and the Python helper [`scripts/tow.py`](scripts/tow.py). That helper checks classification rules and calls the [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) npm CLI for note parsing, tag queries, and dictionary validation/changes. Your agent host supplies the model and file tools.
+The package contains skills, shared conventions, and the Python helper [`scripts/tow.py`](scripts/tow.py). That helper checks classification rules and calls the [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) npm CLI for note parsing, tag queries, and dictionary validation/changes. Your agent host supplies the model and file tools.
 
-Pair TOW with the [Obsidian plugin](https://github.com/NamhyeonKo/obsidian-tag-ontology) or [VS Code extension](https://github.com/NamhyeonKo/vscode-tag-ontology) to visually explore and edit the same tag hierarchy in interactive graphs.
+Pair TOW with the [Obsidian plugin](https://github.com/tag-ontology/obsidian-tag-ontology) or [VS Code extension](https://github.com/tag-ontology/vscode-tag-ontology) to visually explore and edit the same tag hierarchy in interactive graphs.
 
 ```text
 tag-ontology CLI          dictionary checks, queries, edits, note parsing
@@ -99,13 +99,13 @@ Install directly from this public repository. Official-directory registration is
 ### Claude Code
 
 ```text
-/plugin install tow --marketplace NamhyeonKo/tag-ontology-wiki
+/plugin install tow --marketplace tag-ontology/tag-ontology-wiki
 ```
 
 On Claude Code older than 2.1.275:
 
 ```text
-/plugin marketplace add NamhyeonKo/tag-ontology-wiki
+/plugin marketplace add tag-ontology/tag-ontology-wiki
 /plugin install tow@tag-ontology-wiki
 ```
 
@@ -114,7 +114,7 @@ On Claude Code older than 2.1.275:
 Run in your shell:
 
 ```bash
-codex plugin marketplace add NamhyeonKo/tag-ontology-wiki --ref main
+codex plugin marketplace add tag-ontology/tag-ontology-wiki --ref main
 codex plugin add tow@tag-ontology-wiki
 ```
 
@@ -123,7 +123,7 @@ codex plugin add tow@tag-ontology-wiki
 Run in your shell, then start a new Antigravity session:
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 ## Update
@@ -146,7 +146,7 @@ codex plugin add tow@tag-ontology-wiki
 **Antigravity:** reinstall from the same source.
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 Confirm the installed version with your host's plugin list/details command. See [updates and troubleshooting](docs/installation.md#update) for host-specific behavior and checks.
@@ -197,7 +197,7 @@ Detailed guides are maintained in English and shared by every README edition.
 
 ## Contributing
 
-Bug reports, focused fixes, documentation improvements, and translation corrections are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, and the distinction between skill references and reader translations. Use the [issue forms](https://github.com/NamhyeonKo/tag-ontology-wiki/issues/new/choose) to report a bug or suggest a feature.
+Bug reports, focused fixes, documentation improvements, and translation corrections are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, and the distinction between skill references and reader translations. Use the [issue forms](https://github.com/tag-ontology/tag-ontology-wiki/issues/new/choose) to report a bug or suggest a feature.
 
 ## Support
 

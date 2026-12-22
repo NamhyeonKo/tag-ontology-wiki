@@ -3,7 +3,7 @@
 ## Release scope (0.6.0)
 
 - The project owns its canonical `.tow/tag-dictionary.json`. Tagging preserves existing entries and adds only missing concepts. Shared mode applies its tracked-document requirement to new concepts. Edit the dictionary directly to redefine an existing concept.
-- Project lookup prefers the project entry when the vault has a concept with the same name. Existing dictionaries require no migration. [PR #56](https://github.com/NamhyeonKo/tag-ontology-wiki/pull/56)
+- Project lookup prefers the project entry when the vault has a concept with the same name. Existing dictionaries require no migration. [PR #56](https://github.com/tag-ontology/tag-ontology-wiki/pull/56)
 - Set the Python project, host manifests, lockfile, and installation guide to 0.6.0. Keep the `tag-ontology@0.3.2` pin. The README editions describe project metadata and tagging at a level that still applies to the canonical dictionary.
 
 ## Candidate verification (0.6.0) — 2026-12-08
@@ -233,7 +233,7 @@ Checked on 2026-11-04 before promotion through `dev` to `main`. This patch moved
 
 - Pin the default executable, CI and current install/contributing/README instructions to `npx --yes tag-ontology@0.1.3`, the published npm `latest` (engines `node >=22.18`, matching TOW's Node.js requirement). In 0.1.3, `usage` reports `redundant` as a structural review candidate that `--strict` does not fail on, and it also treats a single word of the file name as the title concept. Its `scan` text output also lists `description`, `aliases` and all headings. TOW doesn't publish the npm package.
 - `docs/methodology.md` §3/§6: a narrower tag alone no longer removes its broader tag; both stay when the note explains each directly (rule "Broader and narrower tags together").
-- `tow-tag-sync` reviews each `redundant` pair with exact-path `scan --json` and proposes a drop candidate only for background use. `tow-tag-suggest` recommends a broader concept next to its narrower one when the note explains it directly ([#20](https://github.com/NamhyeonKo/tag-ontology-wiki/pull/20)).
+- `tow-tag-sync` reviews each `redundant` pair with exact-path `scan --json` and proposes a drop candidate only for background use. `tow-tag-suggest` recommends a broader concept next to its narrower one when the note explains it directly ([#20](https://github.com/tag-ontology/tag-ontology-wiki/pull/20)).
 
 ### Candidate verification
 
@@ -361,6 +361,6 @@ This session could not access authenticated portals: computer-use inventory retu
 - Purpose: search/check local Obsidian notes, suggest concept tags, and reconcile the dictionary after the user's selection/approval.
 - Requirements: local vault access, Python 3.10+, Node.js 22.18+, and the pinned npm CLI.
 - Data behavior: the agent host processes the notes it opens; TOW has no hosted backend. npm fetches the CLI. File access and any elevated command approval remain controlled by the host.
-- Source/website: `https://github.com/NamhyeonKo/tag-ontology-wiki`; support: the repository's Issues page; license Apache-2.0.
+- Source/website: `https://github.com/tag-ontology/tag-ontology-wiki`; support: the repository's Issues page; license Apache-2.0.
 - Artwork: `assets/icon.png` (512x512 PNG) and editable `assets/icon.svg`.
 - No MCP server, hooks, embedded credentials, demo account, or invented business/contact identity is included. Skills-only submission does not require the MCP-specific review cases or demo recording; portal requirements must still be checked.

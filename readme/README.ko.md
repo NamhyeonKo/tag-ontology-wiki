@@ -5,9 +5,9 @@
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/NamhyeonKo/tag-ontology-wiki?label=stars"></a>
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/NamhyeonKo/tag-ontology-wiki?label=release"></a>
-  <a href="../LICENSE"><img alt="license" src="https://img.shields.io/github/license/NamhyeonKo/tag-ontology-wiki?label=license"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/tag-ontology/tag-ontology-wiki?label=stars"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/tag-ontology/tag-ontology-wiki?label=release"></a>
+  <a href="../LICENSE"><img alt="license" src="https://img.shields.io/github/license/tag-ontology/tag-ontology-wiki?label=license"></a>
 </p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a></p>
@@ -18,7 +18,7 @@ Obsidian vault와 코딩 프로젝트를 연결해 개념으로 검색하고, pr
 
 ## 왜 TOW를 만들었나요?
 
-Tag Ontology 생태계는 문서를 청크로 자르거나 원문을 고쳐 쓰지 않고, **지도(개념 태그, 별칭, 설명, 계층 관계)**만 색인해 사람과 AI 에이전트가 같은 지도를 공유하는 것을 목표로 합니다([생태계 철학 보기](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md)).
+Tag Ontology 생태계는 문서를 청크로 자르거나 원문을 고쳐 쓰지 않고, **지도(개념 태그, 별칭, 설명, 계층 관계)**만 색인해 사람과 AI 에이전트가 같은 지도를 공유하는 것을 목표로 합니다([생태계 철학 보기](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md)).
 
 TOW는 PARA 기반 Obsidian 볼트의 Inbox 정리를 자동화하면서 시작했습니다. LLM이 원문을 재작성해 작성자의 의도와 맥락을 훼손하지 않도록 원문과 기존 구조를 보존한 채 지식을 검색·관리하고, 외부 코딩 프로젝트와 연결하는 에이전트 스킬로 확장했습니다.
 
@@ -28,10 +28,10 @@ TOW는 Tag Ontology 생태계의 **AI 에이전트 클라이언트**로, Obsidia
 
 | 저장소 | 역할 |
 | --- | --- |
-| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | 공유 코어 라이브러리, CLI, `@tag-ontology/ui` 브라우저 그래프 엔진 |
-| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian 플러그인 (데스크톱·모바일) — 볼트 태그 관리 및 인터랙티브 그래프 |
-| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX 확장 — 프로젝트 문서 및 연결된 Obsidian 볼트 지원 |
-| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(이 저장소)* | **Claude Code · Codex · Google Antigravity용 TOW 에이전트 스킬** |
+| [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) | 공유 코어 라이브러리, CLI, `@tag-ontology/ui` 브라우저 그래프 엔진 |
+| [`obsidian-tag-ontology`](https://github.com/tag-ontology/obsidian-tag-ontology) | Obsidian 플러그인 (데스크톱·모바일) — 볼트 태그 관리 및 인터랙티브 그래프 |
+| [`vscode-tag-ontology`](https://github.com/tag-ontology/vscode-tag-ontology) | VS Code / Open VSX 확장 — 프로젝트 문서 및 연결된 Obsidian 볼트 지원 |
+| **[`tag-ontology-wiki`](https://github.com/tag-ontology/tag-ontology-wiki)** *(이 저장소)* | **Claude Code · Codex · Google Antigravity용 TOW 에이전트 스킬** |
 
 ## 개요
 
@@ -45,9 +45,9 @@ TOW는 Tag Ontology 생태계의 **AI 에이전트 클라이언트**로, Obsidia
 
 TOW는 로컬 에이전트 호스트에 열두 가지 작업 절차를 설치합니다. vault 전용 작업은 Obsidian 노트를 관리하며, 프로젝트에서는 `tow-query`가 연결된 vault와 현재 프로젝트를 검색하고 `tow-send-vault`가 승인 후 선택한 내용을 새 vault 노트로 만듭니다. 프로젝트 태그와 해시는 프로젝트 `.tow/` 메타데이터에 저장하며 프로젝트 문서는 수정하지 않습니다.
 
-패키지는 스킬·공통 규약·Python helper인 [`scripts/tow.py`](../scripts/tow.py)로 구성됩니다. helper는 분류 규칙을 검사하고, [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) npm CLI를 호출해 노트 파싱·태그 조회·사전 검증과 변경을 처리합니다. 모델과 파일 도구는 에이전트 호스트가 제공합니다.
+패키지는 스킬·공통 규약·Python helper인 [`scripts/tow.py`](../scripts/tow.py)로 구성됩니다. helper는 분류 규칙을 검사하고, [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) npm CLI를 호출해 노트 파싱·태그 조회·사전 검증과 변경을 처리합니다. 모델과 파일 도구는 에이전트 호스트가 제공합니다.
 
-[Obsidian 플러그인](https://github.com/NamhyeonKo/obsidian-tag-ontology)이나 [VS Code 확장](https://github.com/NamhyeonKo/vscode-tag-ontology)을 함께 사용하면, TOW로 관리하는 같은 태그 계층을 인터랙티브 그래프로 시각화하고 편집할 수 있습니다.
+[Obsidian 플러그인](https://github.com/tag-ontology/obsidian-tag-ontology)이나 [VS Code 확장](https://github.com/tag-ontology/vscode-tag-ontology)을 함께 사용하면, TOW로 관리하는 같은 태그 계층을 인터랙티브 그래프로 시각화하고 편집할 수 있습니다.
 
 ```text
 tag-ontology CLI          사전 검증·조회·변경, 노트 파싱
@@ -99,13 +99,13 @@ tow (이 플러그인)          vault 규약 검사, 에이전트 스킬
 ### Claude Code
 
 ```text
-/plugin install tow --marketplace NamhyeonKo/tag-ontology-wiki
+/plugin install tow --marketplace tag-ontology/tag-ontology-wiki
 ```
 
 Claude Code 2.1.275 미만:
 
 ```text
-/plugin marketplace add NamhyeonKo/tag-ontology-wiki
+/plugin marketplace add tag-ontology/tag-ontology-wiki
 /plugin install tow@tag-ontology-wiki
 ```
 
@@ -114,7 +114,7 @@ Claude Code 2.1.275 미만:
 셸에서 실행합니다.
 
 ```bash
-codex plugin marketplace add NamhyeonKo/tag-ontology-wiki --ref main
+codex plugin marketplace add tag-ontology/tag-ontology-wiki --ref main
 codex plugin add tow@tag-ontology-wiki
 ```
 
@@ -123,7 +123,7 @@ codex plugin add tow@tag-ontology-wiki
 셸에서 실행한 뒤 새 Antigravity 세션을 시작합니다.
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 ## 업데이트
@@ -146,7 +146,7 @@ codex plugin add tow@tag-ontology-wiki
 **Antigravity:** 같은 소스에서 다시 설치합니다.
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 호스트의 플러그인 목록·상세 정보 명령으로 설치된 버전을 확인합니다. 호스트별 동작과 확인 절차는 [업데이트 및 문제 해결](../docs/installation.md#update)(영어)을 참고하세요.
@@ -188,7 +188,7 @@ TOW `lint`는 해당 메타데이터 규약을 채택한 노트에, 사전 검�
 
 ## 기여하기
 
-버그 제보, 범위를 좁힌 수정, 문서 개선, 번역 교정을 환영합니다. 개발 환경·검사 방법·스킬 참조 문서와 독자용 번역의 구분은 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요. 버그 제보와 기능 제안에는 [Issue 양식](https://github.com/NamhyeonKo/tag-ontology-wiki/issues/new/choose)을 사용합니다.
+버그 제보, 범위를 좁힌 수정, 문서 개선, 번역 교정을 환영합니다. 개발 환경·검사 방법·스킬 참조 문서와 독자용 번역의 구분은 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요. 버그 제보와 기능 제안에는 [Issue 양식](https://github.com/tag-ontology/tag-ontology-wiki/issues/new/choose)을 사용합니다.
 
 ## 후원
 
