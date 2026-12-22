@@ -180,10 +180,18 @@ Run TOW `lint` only for adopted TOW metadata; dictionary checks apply only to in
 
 ## Documentation
 
-- [Installation, vault settings, and troubleshooting](docs/installation.md)
-- [Vault conventions and helper commands](docs/methodology.md)
-- [Content preservation](docs/preservation.md) and [optional post-curation](docs/post-curation.md)
-- [Evaluation and verification limits](docs/evaluation.md)
+| Guide | Contents |
+| --- | --- |
+| [Installation & Troubleshooting](docs/installation.md) | Host install commands, vault settings, project connection, and updates |
+| [Usage & Workflows](docs/usage.md) | Everyday search, tagging, sync, and vault/project workflows |
+| [Reference](docs/reference.md) | All 12 skills, helper CLI architecture, and file storage locations |
+| [Troubleshooting](docs/troubleshooting.md) | Session refresh, `npx` CLI timeouts, scope precedence, and `verify-body` fixes |
+| [FAQ](docs/faq.md) | PARA/frontmatter requirements, privacy, `tow/` vs `.tow/`, and preservation Q&A |
+| [Architecture](docs/architecture.md) | Host → skill → `scripts/tow.py` → `tag-ontology` CLI execution model |
+| [Development Guide](docs/development.md) | Local `uv`/pytest checks, CLI integration tests, and repository map |
+| [Vault Conventions & Helper (`methodology.md`)](docs/methodology.md) | Canonical runtime conventions and `tow search` / helper contract |
+| [Content Preservation](docs/preservation.md) · [Post-Curation](docs/post-curation.md) | Byte-verified preservation rules and optional aftercare boundaries |
+| [Evaluation & Verification Limits](docs/evaluation.md) | Recorded host evaluation scenarios and verification scope |
 
 Detailed guides are maintained in English and shared by every README edition.
 
