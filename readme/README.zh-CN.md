@@ -165,14 +165,14 @@ agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 
 ## CLI 与设置检查
 
-辅助脚本使用 `npx --yes tag-ontology@0.3.2`；npm 在需要时下载该确切版本。手动运行辅助命令时，使用已安装的 `scripts/tow.py` 路径。约定中的 `tow` 是该路径的简写。
+辅助脚本使用 `npx --yes tag-ontology@0.7.0`；npm 在需要时下载该确切版本。手动运行辅助命令时，使用已安装的 `scripts/tow.py` 路径。约定中的 `tow` 是该路径的简写。
 
-TOW 0.5.10 和 `tag-ontology` 0.3.2 均没有 `doctor` 命令。先运行：
+TOW 0.6.1 和 `tag-ontology` 0.7.0 均没有 `doctor` 命令。先运行：
 
 ```bash
 python3 --version
 node --version
-npx --yes tag-ontology@0.3.2 --version
+npx --yes tag-ontology@0.7.0 --version
 ```
 
 仅对采用 TOW 元数据的笔记运行 TOW `lint`；词典检查仅适用于已初始化的本体功能。缺少未选用的可选元数据或词典，并不表示安装失败。然后按[设置检查](../docs/installation.md#check-the-setup)验证插件、配置、词典和笔记标签。`lint` 检查分类字段和标签数量，检查技能还逐篇检查格式与引用。仅有 lint 通过并不代表完成了技能的全部检查。

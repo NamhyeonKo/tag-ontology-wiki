@@ -166,14 +166,14 @@ Puedes buscar sin registrar el proyecto ni tener diccionarios; para etiquetar el
 
 ## CLI y comprobaciones de configuración
 
-El auxiliar utiliza `npx --yes tag-ontology@0.3.2`; npm obtiene esa versión exacta cuando hace falta. Los comandos manuales del auxiliar utilizan la ruta de `scripts/tow.py` instalado. El nombre `tow` en las convenciones es una abreviatura de esa ruta.
+El auxiliar utiliza `npx --yes tag-ontology@0.7.0`; npm obtiene esa versión exacta cuando hace falta. Los comandos manuales del auxiliar utilizan la ruta de `scripts/tow.py` instalado. El nombre `tow` en las convenciones es una abreviatura de esa ruta.
 
-Ni TOW 0.5.10 ni `tag-ontology` 0.3.2 tienen un comando `doctor`. Empieza con:
+Ni TOW 0.6.1 ni `tag-ontology` 0.7.0 tienen un comando `doctor`. Empieza con:
 
 ```bash
 python3 --version
 node --version
-npx --yes tag-ontology@0.3.2 --version
+npx --yes tag-ontology@0.7.0 --version
 ```
 
 Ejecuta `lint` de TOW solo para los metadatos de TOW que hayas adoptado; las comprobaciones del diccionario se aplican solo a las funciones de ontología inicializadas. La ausencia de metadatos o diccionarios opcionales no es un fallo de instalación. Después sigue las [comprobaciones de configuración](../docs/installation.md#check-the-setup) para verificar el plugin instalado, la configuración, los diccionarios y las etiquetas de las notas. `lint` cubre los campos de clasificación y el recuento de etiquetas; la habilidad de comprobación añade la revisión del formato y las referencias nota por nota. Un resultado limpio de lint por sí solo no cubre todas las comprobaciones de las habilidades.
