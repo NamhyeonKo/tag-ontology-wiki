@@ -18,7 +18,7 @@ Un plugin de habilidades para agentes que conecta una bóveda de Obsidian con un
 
 ## ¿Por qué TOW?
 
-En lugar de fragmentar o reescribir documentos para la recuperación con IA, el ecosistema Tag Ontology indexa únicamente el **mapa** —etiquetas conceptuales, alias, descripciones y su jerarquía— («indexa el mapa, no el texto») para que las personas y los agentes de IA compartan exactamente el mismo índice de navegación manteniendo intactas las notas originales. Lee la [Filosofía](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) completa.
+**Un mismo índice para que personas e IA encuentren el libro adecuado, no un fragmento.** En lugar de fragmentar o reescribir documentos para la recuperación con IA, el ecosistema Tag Ontology indexa únicamente el **mapa** —etiquetas conceptuales, alias, descripciones y su jerarquía— para que las personas y los agentes de IA compartan exactamente el mismo índice de navegación manteniendo intactas las notas originales. Lee la [Filosofía](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) completa.
 
 TOW nació para automatizar la organización del Inbox en una bóveda de Obsidian basada en PARA sin permitir que un LLM altere la intención del autor ni reescriba su prosa. Desde la organización del Inbox, creció hasta convertirse en un conjunto de habilidades para agentes orientadas a la búsqueda por conceptos, el mantenimiento del diccionario y la integración entre proyectos.
 
