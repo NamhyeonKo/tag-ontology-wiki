@@ -27,7 +27,7 @@ uv run pytest
 
 ```bash
 # 고정된 npm CLI 대상으로 실행
-TOW_TAG_ONTOLOGY="npx --yes tag-ontology@0.3.2" uv run pytest
+TOW_TAG_ONTOLOGY="npx --yes tag-ontology@0.7.0" uv run pytest
 
 # 또는 로컬 tag-ontology 빌드 대상으로 실행
 TOW_TAG_ONTOLOGY="node /absolute/path/to/tag-ontology/packages/tag-ontology/dist/cli/main.js" uv run pytest

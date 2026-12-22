@@ -27,7 +27,7 @@ Integration tests are opt-in via `TOW_TAG_ONTOLOGY`:
 
 ```bash
 # Against the pinned npm CLI
-TOW_TAG_ONTOLOGY="npx --yes tag-ontology@0.3.2" uv run pytest
+TOW_TAG_ONTOLOGY="npx --yes tag-ontology@0.7.0" uv run pytest
 
 # Or against a local tag-ontology build
 TOW_TAG_ONTOLOGY="node /absolute/path/to/tag-ontology/packages/tag-ontology/dist/cli/main.js" uv run pytest

@@ -7,11 +7,11 @@
 - **원인:** 에이전트 호스트가 세션 단위로 플러그인 매니페스트를 캐시합니다.
 - **해결:** TOW를 설치하거나 업데이트한 뒤 Claude Code, Codex 또는 Antigravity에서 새 세션을 시작하고, 호스트의 플러그인 목록에서 설치된 버전을 확인하세요.
 
-## `npx --yes tag-ontology@0.3.2` 실패 또는 시간 초과
+## `npx --yes tag-ontology@0.7.0` 실패 또는 시간 초과
 
 - **원인:** Node.js 버전이 `22.18` 미만이거나, `npx`가 `PATH`에 없거나, npm 레지스트리에 연결할 수 없는 경우입니다(TOW는 오프라인 환경에서 빠르게 실패를 반환하도록 기본적으로 npm 재시도를 끕니다).
 - **해결:**
-  1. 셸에서 `python3 --version`, `node --version`, `npx --yes tag-ontology@0.3.2 --version`을 실행해 확인하세요.
+  1. 셸에서 `python3 --version`, `node --version`, `npx --yes tag-ontology@0.7.0 --version`을 실행해 확인하세요.
   2. 오프라인 환경에서 작업한다면 온라인 상태에서 npm 캐시를 미리 받아 두거나 `TOW_TAG_ONTOLOGY`를 로컬 CLI 바이너리로 지정하세요.
 
 ## 볼트 범위와 프로젝트 범위 불일치
