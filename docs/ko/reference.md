@@ -23,7 +23,7 @@
 
 ```text
 tag-ontology CLI          dictionary checks, queries, edits, note parsing
-      ▲  npx --yes tag-ontology@0.3.2 … --json
+      ▲  npx --yes tag-ontology@0.7.0 … --json
 scripts/tow.py            vault convention checks, search orchestration, verify-body
       ▲  Claude Code / Codex / Antigravity
 your Obsidian vault & coding projects

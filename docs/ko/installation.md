@@ -6,7 +6,7 @@ TOW는 Claude Code, Codex, Google Antigravity에 열두 개의 스킬을 추가�
 
 ## 호스트에 설치하기
 
-호스트에서 Git과 Python 3.10 이상을 사용할 수 있어야 합니다. 선택 기능인 `tag-ontology` 파싱·온톨로지 기능을 사용하려면 Node.js 22.18 이상과 npm/npx가 필요합니다. 파일 검색이나 본문 작업은 없이도 실행할 수 있습니다. CLI를 처음 실행할 때 npm에서 `tag-ontology@0.3.2`를 내려받을 수 있습니다. TOW는 호스트의 모델, 계정, 파일 권한 및 개인정보 설정을 그대로 사용하며 별도의 서비스나 API 키가 필요하지 않습니다.
+호스트에서 Git과 Python 3.10 이상을 사용할 수 있어야 합니다. 선택 기능인 `tag-ontology` 파싱·온톨로지 기능을 사용하려면 Node.js 22.18 이상과 npm/npx가 필요합니다. 파일 검색이나 본문 작업은 없이도 실행할 수 있습니다. CLI를 처음 실행할 때 npm에서 `tag-ontology@0.7.0`를 내려받을 수 있습니다. TOW는 호스트의 모델, 계정, 파일 권한 및 개인정보 설정을 그대로 사용하며 별도의 서비스나 API 키가 필요하지 않습니다.
 
 **Claude Code — Claude Code 세션 안에서 실행하세요:**
 
@@ -46,7 +46,7 @@ agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 | Codex | `codex plugin list --json` | `$` 또는 `/skills`에서 `tow-query` 선택 |
 | Antigravity | `agy plugin list --json` | `/tow-query` |
 
-표시되는 항목에서 `tow`, 버전 `0.6.0`, 활성화 상태를 확인하세요. 새 세션의 스킬 선택기에서 `tow-query`, `tow-send-vault`, `tow-check`, `tow-tag-suggest`, `tow-tag-sync`와 함께 `tow-classify`, `tow-link`, `tow-edit`, `tow-merge`, `tow-review`, `tow-ingest`, `tow-setup`까지 총 열두 개의 스킬이 보이는지 확인합니다. Claude의 `plugin details`는 구성 요소를 나열하며, `claude plugin list --json`에서도 설치 경로와 활성화 상태를 확인할 수 있습니다. Codex의 설치 결과는 `installedPath`를 반환하며, 플러그인 목록은 스킬 목록이 아닙니다. Antigravity의 목록은 `path`와 검색된 스킬 목록을 함께 보여 줍니다.
+표시되는 항목에서 `tow`, 버전 `0.6.1`, 활성화 상태를 확인하세요. 새 세션의 스킬 선택기에서 `tow-query`, `tow-send-vault`, `tow-check`, `tow-tag-suggest`, `tow-tag-sync`와 함께 `tow-classify`, `tow-link`, `tow-edit`, `tow-merge`, `tow-review`, `tow-ingest`, `tow-setup`까지 총 열두 개의 스킬이 보이는지 확인합니다. Claude의 `plugin details`는 구성 요소를 나열하며, `claude plugin list --json`에서도 설치 경로와 활성화 상태를 확인할 수 있습니다. Codex의 설치 결과는 `installedPath`를 반환하며, 플러그인 목록은 스킬 목록이 아닙니다. Antigravity의 목록은 `path`와 검색된 스킬 목록을 함께 보여 줍니다.
 
 ## 볼트 설정하기
 
@@ -149,17 +149,17 @@ TOW="/absolute/path/to/installed/tow/scripts/tow.py"
 
 ## 설정 점검하기
 
-TOW 0.6.0과 `tag-ontology` 0.3.2에는 `doctor` 명령이 없습니다. 아래의 읽기 전용 점검 항목 중 해당하는 것을 실행하세요. 사용자 지정 스키마에는 TOW lint를 건너뛰고, 온톨로지를 선택하지 않았다면 사전 검사를 건너뛰세요. 사용할 수 없거나 해당하지 않는 점검은 통과나 설치 실패로 보지 않습니다.
+TOW 0.6.1과 `tag-ontology` 0.7.0에는 `doctor` 명령이 없습니다. 아래의 읽기 전용 점검 항목 중 해당하는 것을 실행하세요. 사용자 지정 스키마에는 TOW lint를 건너뛰고, 온톨로지를 선택하지 않았다면 사전 검사를 건너뛰세요. 사용할 수 없거나 해당하지 않는 점검은 통과나 설치 실패로 보지 않습니다.
 
 **1. 런타임 버전 확인 — 터미널(Node/npm은 온톨로지·파싱 기능 사용 시에만 필요):**
 
 ```bash
 python3 --version
 node --version
-npx --yes tag-ontology@0.3.2 --version
+npx --yes tag-ontology@0.7.0 --version
 ```
 
-마지막 명령은 `0.3.2`를 출력해야 합니다. 이 명령은 npm CLI 실행 가능 여부만 확인하며 볼트 자체는 검사하지 않습니다.
+마지막 명령은 `0.7.0`를 출력해야 합니다. 이 명령은 npm CLI 실행 가능 여부만 확인하며 볼트 자체는 검사하지 않습니다.
 
 네트워크가 차단된 샌드박스(예: Codex 기본 환경)에서는 npx가 CLI를 내려받을 수 없으며, TOW는 1초 이내에 중단하고 이를 알립니다. TOW 명령에 네트워크를 허용하거나 `TOW_TAG_ONTOLOGY`를 로컬 빌드로 지정하세요.
 

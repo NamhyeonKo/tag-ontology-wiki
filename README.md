@@ -14,7 +14,7 @@
 
 An agent skill plugin for working across an Obsidian vault and a coding project: search both by concept, tag project documents in `.tow/` metadata without editing them, and send selected content to the vault as a new note. Vault-maintenance workflows preserve note content. Runs in Claude Code, Codex, and Google Antigravity.
 
-> **Version:** 0.5.10.
+> **Version:** 0.6.1.
 
 ## Why TOW?
 
@@ -166,14 +166,14 @@ Search works without project registration or dictionaries; project tagging requi
 
 ## CLI and setup checks
 
-The helper uses `npx --yes tag-ontology@0.3.2`; npm fetches that exact version when needed. Manual helper commands use the installed `scripts/tow.py` path. The name `tow` in the conventions is shorthand for that path. For project commands, run it from the project; vault-targeted commands may use `--root <vault>`.
+The helper uses `npx --yes tag-ontology@0.7.0`; npm fetches that exact version when needed. Manual helper commands use the installed `scripts/tow.py` path. The name `tow` in the conventions is shorthand for that path. For project commands, run it from the project; vault-targeted commands may use `--root <vault>`.
 
-Neither TOW 0.5.10 nor `tag-ontology` 0.3.2 has a `doctor` command. Start with:
+Neither TOW 0.6.1 nor `tag-ontology` 0.7.0 has a `doctor` command. Start with:
 
 ```bash
 python3 --version
 node --version
-npx --yes tag-ontology@0.3.2 --version
+npx --yes tag-ontology@0.7.0 --version
 ```
 
 Run TOW `lint` only for adopted TOW metadata; dictionary checks apply only to initialized ontology features. Missing optional metadata/dictionaries are not installation failures. Then follow the [setup checks](docs/installation.md#check-the-setup) to verify the installed plugin, configuration, dictionaries, and note tags. `lint` covers classification fields and tag counts; the check skill adds the note-by-note formatting/reference review. A clean lint result alone does not cover every skill check.
