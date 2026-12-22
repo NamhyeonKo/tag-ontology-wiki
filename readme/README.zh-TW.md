@@ -5,9 +5,9 @@
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/NamhyeonKo/tag-ontology-wiki?label=stars"></a>
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/NamhyeonKo/tag-ontology-wiki?label=release"></a>
-  <a href="../LICENSE"><img alt="license" src="https://img.shields.io/github/license/NamhyeonKo/tag-ontology-wiki?label=license"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/tag-ontology/tag-ontology-wiki?label=stars"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/tag-ontology/tag-ontology-wiki?label=release"></a>
+  <a href="../LICENSE"><img alt="license" src="https://img.shields.io/github/license/tag-ontology/tag-ontology-wiki?label=license"></a>
 </p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a></p>
@@ -18,7 +18,7 @@
 
 ## 為什麼開發 TOW？
 
-Tag Ontology 生態系統的核心理念是「索引地圖，而非內文」（Index the map, not the text）：不將文件切分或改寫以配合 AI 檢索，而是僅對**地圖**（概念標籤、別名、說明及其階層關係）建立索引，讓人類與 AI 代理共享同一份導覽索引，同時保持原始筆記完整無損。閱讀完整的[生態哲學](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md)。
+Tag Ontology 生態系統的核心理念是「索引地圖，而非內文」（Index the map, not the text）：不將文件切分或改寫以配合 AI 檢索，而是僅對**地圖**（概念標籤、別名、說明及其階層關係）建立索引，讓人類與 AI 代理共享同一份導覽索引，同時保持原始筆記完整無損。閱讀完整的[生態哲學](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md)。
 
 TOW 最初是為了自動整理以 PARA 為基礎的 Obsidian vault 中的 Inbox，並避免 LLM 改寫內文而改變作者的意圖與脈絡。從 Inbox 整理出發，它逐步發展為一套涵蓋概念優先搜尋、字典維護與跨專案整合的代理技能。
 
@@ -28,10 +28,10 @@ TOW 是 Tag Ontology 生態系統的**AI 代理用戶端**——讓 Claude Code�
 
 | 儲存庫 | 角色 |
 | --- | --- |
-| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | 共用核心函式庫、CLI 與 `@tag-ontology/ui` 瀏覽器圖形引擎 |
-| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian 外掛程式（桌面與行動版），用於 vault 標籤管理與互動式圖形 |
-| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX 擴充功能，支援專案文件與已連接的 Obsidian vault |
-| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *（本儲存庫）* | **適用於 Claude Code、Codex 與 Google Antigravity 的 TOW 代理技能** |
+| [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) | 共用核心函式庫、CLI 與 `@tag-ontology/ui` 瀏覽器圖形引擎 |
+| [`obsidian-tag-ontology`](https://github.com/tag-ontology/obsidian-tag-ontology) | Obsidian 外掛程式（桌面與行動版），用於 vault 標籤管理與互動式圖形 |
+| [`vscode-tag-ontology`](https://github.com/tag-ontology/vscode-tag-ontology) | VS Code / Open VSX 擴充功能，支援專案文件與已連接的 Obsidian vault |
+| **[`tag-ontology-wiki`](https://github.com/tag-ontology/tag-ontology-wiki)** *（本儲存庫）* | **適用於 Claude Code、Codex 與 Google Antigravity 的 TOW 代理技能** |
 
 ## 概覽
 
@@ -45,9 +45,9 @@ TOW 是 Tag Ontology 生態系統的**AI 代理用戶端**——讓 Claude Code�
 
 TOW 會將十二個工作流程安裝至本機代理宿主。vault 專用流程管理 Obsidian 筆記；在專案中，`tow-query` 會同時搜尋已連接的 vault 和目前專案，`tow-send-vault` 則在核准後將選取內容建立為新的 vault 筆記。專案標籤和雜湊儲存在專案 `.tow/` 中繼資料中，不會修改專案文件。
 
-套件包含技能、共用慣例，以及 Python 輔助程式 [`scripts/tow.py`](../scripts/tow.py)。該輔助程式會檢查分類規則，並呼叫 [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) npm CLI，以解析筆記、查詢標籤，以及驗證／變更字典。模型及檔案工具由你的代理宿主提供。
+套件包含技能、共用慣例，以及 Python 輔助程式 [`scripts/tow.py`](../scripts/tow.py)。該輔助程式會檢查分類規則，並呼叫 [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) npm CLI，以解析筆記、查詢標籤，以及驗證／變更字典。模型及檔案工具由你的代理宿主提供。
 
-將 TOW 搭配 [Obsidian 外掛程式](https://github.com/NamhyeonKo/obsidian-tag-ontology)或 [VS Code 擴充功能](https://github.com/NamhyeonKo/vscode-tag-ontology)使用，即可在互動式圖形中視覺化探索與編輯同一份標籤階層。
+將 TOW 搭配 [Obsidian 外掛程式](https://github.com/tag-ontology/obsidian-tag-ontology)或 [VS Code 擴充功能](https://github.com/tag-ontology/vscode-tag-ontology)使用，即可在互動式圖形中視覺化探索與編輯同一份標籤階層。
 
 ```text
 tag-ontology CLI          字典檢查、查詢、編輯、筆記解析
@@ -99,13 +99,13 @@ tow (this plugin)         vault 慣例檢查、代理技能
 ### Claude Code
 
 ```text
-/plugin install tow --marketplace NamhyeonKo/tag-ontology-wiki
+/plugin install tow --marketplace tag-ontology/tag-ontology-wiki
 ```
 
 Claude Code 2.1.275 之前的版本：
 
 ```text
-/plugin marketplace add NamhyeonKo/tag-ontology-wiki
+/plugin marketplace add tag-ontology/tag-ontology-wiki
 /plugin install tow@tag-ontology-wiki
 ```
 
@@ -114,7 +114,7 @@ Claude Code 2.1.275 之前的版本：
 在 shell 中執行：
 
 ```bash
-codex plugin marketplace add NamhyeonKo/tag-ontology-wiki --ref main
+codex plugin marketplace add tag-ontology/tag-ontology-wiki --ref main
 codex plugin add tow@tag-ontology-wiki
 ```
 
@@ -123,7 +123,7 @@ codex plugin add tow@tag-ontology-wiki
 在 shell 中執行，然後啟動新的 Antigravity 工作階段：
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 ## 更新
@@ -146,7 +146,7 @@ codex plugin add tow@tag-ontology-wiki
 **Antigravity：** 從相同來源重新安裝。
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 使用宿主的外掛程式清單／詳細資訊指令確認已安裝的版本。有關各宿主的行為及檢查方式，請見[更新與疑難排解](../docs/installation.md#update)。
@@ -188,7 +188,7 @@ TOW 的 `lint` 僅應針對已採用的 TOW 中繼資料執行；字典檢查僅
 
 ## 參與貢獻
 
-歡迎回報錯誤、提供範圍明確的修正、改善文件，以及更正翻譯。開發環境設定、檢查，以及技能參考資料與讀者用翻譯之間的區別，請閱讀 [CONTRIBUTING.md](../CONTRIBUTING.md)。請使用 [issue 表單](https://github.com/NamhyeonKo/tag-ontology-wiki/issues/new/choose)回報錯誤或提出功能建議。
+歡迎回報錯誤、提供範圍明確的修正、改善文件，以及更正翻譯。開發環境設定、檢查，以及技能參考資料與讀者用翻譯之間的區別，請閱讀 [CONTRIBUTING.md](../CONTRIBUTING.md)。請使用 [issue 表單](https://github.com/tag-ontology/tag-ontology-wiki/issues/new/choose)回報錯誤或提出功能建議。
 
 ## 支持
 

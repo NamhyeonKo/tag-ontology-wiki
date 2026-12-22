@@ -4,7 +4,7 @@ Focused bug fixes, documentation improvements, tests, and translation correction
 
 ## Report a bug or suggest a feature
 
-Use the [issue forms](https://github.com/NamhyeonKo/tag-ontology-wiki/issues/new/choose). For a bug, include the TOW version, agent host/version, operating system, smallest reproduction, expected and actual behavior, and relevant output. For installation/update problems, include both the command and the installed version afterward.
+Use the [issue forms](https://github.com/tag-ontology/tag-ontology-wiki/issues/new/choose). For a bug, include the TOW version, agent host/version, operating system, smallest reproduction, expected and actual behavior, and relevant output. For installation/update problems, include both the command and the installed version afterward.
 
 Use synthetic notes or redact examples before sharing them. Do not attach private vaults, credentials, access tokens, or unredacted agent logs. An issue about missing search results should describe the selected scope without publishing private note contents.
 

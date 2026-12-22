@@ -12,7 +12,7 @@ This guide covers local development, testing, and skill authoring for **TOW (`ta
 ## Setup & Verification
 
 ```bash
-git clone https://github.com/NamhyeonKo/tag-ontology-wiki.git
+git clone https://github.com/tag-ontology/tag-ontology-wiki.git
 cd tag-ontology-wiki
 uv sync --locked
 uv run ruff check

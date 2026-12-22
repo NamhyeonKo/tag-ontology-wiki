@@ -7,8 +7,8 @@
     "name": "NamhyeonKo",
     "url": "https://github.com/NamhyeonKo"
   },
-  "homepage": "https://github.com/NamhyeonKo/tag-ontology-wiki",
-  "repository": "https://github.com/NamhyeonKo/tag-ontology-wiki",
+  "homepage": "https://github.com/tag-ontology/tag-ontology-wiki",
+  "repository": "https://github.com/tag-ontology/tag-ontology-wiki",
   "license": "Apache-2.0",
   "keywords": ["obsidian", "llm-wiki", "tags", "ontology", "para", "knowledge-management"],
   "extensions": {
@@ -21,8 +21,8 @@
         "developerName": "NamhyeonKo",
         "category": "Productivity",
         "capabilities": ["Search vault and project", "Tag project documents", "Send notes to vault", "Check notes", "Classify notes", "File captures", "Edit notes", "Link notes", "Merge notes", "Review domains", "Suggest tags", "Reconcile tags"],
-        "websiteURL": "https://github.com/NamhyeonKo/tag-ontology-wiki",
-        "supportURL": "https://github.com/NamhyeonKo/tag-ontology-wiki/issues",
+        "websiteURL": "https://github.com/tag-ontology/tag-ontology-wiki",
+        "supportURL": "https://github.com/tag-ontology/tag-ontology-wiki/issues",
         "defaultPrompt": ["Find my project notes about RAG.", "Send this project note to my vault.", "Suggest concept tags for these project documents."],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"

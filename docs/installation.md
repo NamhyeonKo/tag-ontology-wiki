@@ -11,27 +11,27 @@ Have Git and Python 3.10+ available to the host. Node.js 22.18+ and npm/npx are 
 **Claude Code — run inside a Claude Code session:**
 
 ```text
-/plugin install tow --marketplace NamhyeonKo/tag-ontology-wiki
+/plugin install tow --marketplace tag-ontology/tag-ontology-wiki
 ```
 
 For Claude Code before 2.1.275, use these two commands instead:
 
 ```text
-/plugin marketplace add NamhyeonKo/tag-ontology-wiki
+/plugin marketplace add tag-ontology/tag-ontology-wiki
 /plugin install tow@tag-ontology-wiki
 ```
 
 **Codex — run in your terminal:**
 
 ```bash
-codex plugin marketplace add NamhyeonKo/tag-ontology-wiki --ref main
+codex plugin marketplace add tag-ontology/tag-ontology-wiki --ref main
 codex plugin add tow@tag-ontology-wiki --json
 ```
 
 **Antigravity — run in your terminal:**
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 Start a new host session after installation. For vault maintenance, open the Obsidian vault as the workspace. For cross-project use, open the project as the workspace and connect the vault as described below. TOW never stores a personal vault path in project metadata. TOW's guarantees apply to its own workflows and commands, not arbitrary shell commands; shell can bypass file-tool rules. Host sandboxing or OS permissions are the process-level enforcement boundary.
@@ -273,7 +273,7 @@ Refresh the configured Git marketplace before adding TOW from that snapshot. The
 ### Antigravity
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 agy plugin list --json
 ```
 
