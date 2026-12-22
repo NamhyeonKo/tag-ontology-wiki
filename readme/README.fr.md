@@ -5,9 +5,9 @@
 <h1 align="center">TOW — Tag Ontology for Wiki</h1>
 
 <p align="center">
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/NamhyeonKo/tag-ontology-wiki?label=stars"></a>
-  <a href="https://github.com/NamhyeonKo/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/NamhyeonKo/tag-ontology-wiki?label=release"></a>
-  <a href="../LICENSE"><img alt="license" src="https://img.shields.io/github/license/NamhyeonKo/tag-ontology-wiki?label=license"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/tag-ontology/tag-ontology-wiki?label=stars"></a>
+  <a href="https://github.com/tag-ontology/tag-ontology-wiki/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/tag-ontology/tag-ontology-wiki?label=release"></a>
+  <a href="../LICENSE"><img alt="license" src="https://img.shields.io/github/license/tag-ontology/tag-ontology-wiki?label=license"></a>
 </p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a></p>
@@ -18,7 +18,7 @@ Un plugin de compétences pour agents qui relie un coffre Obsidian à un projet 
 
 ## Pourquoi TOW ?
 
-Plutôt que de découper ou de réécrire les documents pour la recherche par IA, l'écosystème Tag Ontology indexe uniquement la **carte** — tags conceptuels, alias, descriptions et leur hiérarchie — (« indexer la carte, pas le texte ») afin que les humains et les agents IA partagent exactement le même index de navigation tout en laissant les notes originales intactes. Lisez la [Philosophie](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md) complète.
+Plutôt que de découper ou de réécrire les documents pour la recherche par IA, l'écosystème Tag Ontology indexe uniquement la **carte** — tags conceptuels, alias, descriptions et leur hiérarchie — (« indexer la carte, pas le texte ») afin que les humains et les agents IA partagent exactement le même index de navigation tout en laissant les notes originales intactes. Lisez la [Philosophie](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) complète.
 
 TOW est né pour automatiser le classement de l'Inbox dans un coffre Obsidian basé sur PARA sans laisser un LLM altérer l'intention de l'auteur ni réécrire la prose. À partir du classement de l'Inbox, il est devenu un ensemble de compétences pour agents dédié à la recherche par concepts, à la maintenance du dictionnaire et à l'intégration entre projets.
 
@@ -28,10 +28,10 @@ TOW est le **client d'agent IA** de l'écosystème Tag Ontology — offrant à C
 
 | Dépôt | Rôle |
 | --- | --- |
-| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | Bibliothèque principale partagée, CLI et moteur de graphe navigateur `@tag-ontology/ui` |
-| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Plugin Obsidian (bureau et mobile) pour la gestion des tags du coffre et les graphes interactifs |
-| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | Extension VS Code / Open VSX pour les documents de projet et les coffres Obsidian connectés |
-| **[`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki)** *(ce dépôt)* | **Compétences d'agent TOW pour Claude Code, Codex et Google Antigravity** |
+| [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) | Bibliothèque principale partagée, CLI et moteur de graphe navigateur `@tag-ontology/ui` |
+| [`obsidian-tag-ontology`](https://github.com/tag-ontology/obsidian-tag-ontology) | Plugin Obsidian (bureau et mobile) pour la gestion des tags du coffre et les graphes interactifs |
+| [`vscode-tag-ontology`](https://github.com/tag-ontology/vscode-tag-ontology) | Extension VS Code / Open VSX pour les documents de projet et les coffres Obsidian connectés |
+| **[`tag-ontology-wiki`](https://github.com/tag-ontology/tag-ontology-wiki)** *(ce dépôt)* | **Compétences d'agent TOW pour Claude Code, Codex et Google Antigravity** |
 
 ## Présentation
 
@@ -45,9 +45,9 @@ Choisissez PARA lors de la configuration ou conservez vos propres dossiers. La r
 
 TOW installe douze workflows dans l'environnement local de votre agent. Les workflows réservés au coffre gèrent les notes Obsidian ; depuis un projet, `tow-query` recherche à la fois dans le coffre connecté et dans le projet actuel, et `tow-send-vault` crée une nouvelle note dans le coffre avec le contenu sélectionné après votre approbation. Les tags et empreintes du projet sont stockés dans les métadonnées `.tow/` du projet ; les documents du projet ne sont pas modifiés.
 
-Le paquet contient des compétences, des conventions partagées et l'utilitaire Python [`scripts/tow.py`](../scripts/tow.py). Cet utilitaire vérifie les règles de classification et appelle la CLI npm [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) pour analyser les notes, interroger les tags et valider ou modifier le dictionnaire. L'environnement de votre agent fournit le modèle et les outils de gestion de fichiers.
+Le paquet contient des compétences, des conventions partagées et l'utilitaire Python [`scripts/tow.py`](../scripts/tow.py). Cet utilitaire vérifie les règles de classification et appelle la CLI npm [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) pour analyser les notes, interroger les tags et valider ou modifier le dictionnaire. L'environnement de votre agent fournit le modèle et les outils de gestion de fichiers.
 
-Associez TOW au [plugin Obsidian](https://github.com/NamhyeonKo/obsidian-tag-ontology) ou à l'[extension VS Code](https://github.com/NamhyeonKo/vscode-tag-ontology) pour explorer visuellement et éditer la même hiérarchie de tags dans des graphes interactifs.
+Associez TOW au [plugin Obsidian](https://github.com/tag-ontology/obsidian-tag-ontology) ou à l'[extension VS Code](https://github.com/tag-ontology/vscode-tag-ontology) pour explorer visuellement et éditer la même hiérarchie de tags dans des graphes interactifs.
 
 ```text
 tag-ontology CLI          vérifications du dictionnaire, requêtes, modifications, analyse des notes
@@ -99,13 +99,13 @@ Installez directement depuis ce dépôt public. L'inscription dans l'annuaire of
 ### Claude Code
 
 ```text
-/plugin install tow --marketplace NamhyeonKo/tag-ontology-wiki
+/plugin install tow --marketplace tag-ontology/tag-ontology-wiki
 ```
 
 Sur les versions de Claude Code antérieures à 2.1.275 :
 
 ```text
-/plugin marketplace add NamhyeonKo/tag-ontology-wiki
+/plugin marketplace add tag-ontology/tag-ontology-wiki
 /plugin install tow@tag-ontology-wiki
 ```
 
@@ -114,7 +114,7 @@ Sur les versions de Claude Code antérieures à 2.1.275 :
 Exécutez dans votre terminal :
 
 ```bash
-codex plugin marketplace add NamhyeonKo/tag-ontology-wiki --ref main
+codex plugin marketplace add tag-ontology/tag-ontology-wiki --ref main
 codex plugin add tow@tag-ontology-wiki
 ```
 
@@ -123,7 +123,7 @@ codex plugin add tow@tag-ontology-wiki
 Exécutez dans votre terminal, puis démarrez une nouvelle session Antigravity :
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 ## Mettre à jour
@@ -146,7 +146,7 @@ codex plugin add tow@tag-ontology-wiki
 **Antigravity :** réinstallez depuis la même source.
 
 ```bash
-agy plugin install https://github.com/NamhyeonKo/tag-ontology-wiki
+agy plugin install https://github.com/tag-ontology/tag-ontology-wiki
 ```
 
 Confirmez la version installée avec la commande de liste ou de détails des plugins de votre environnement. Voir [mises à jour et dépannage](../docs/installation.md#update) pour le comportement et les vérifications propres à chaque environnement.
@@ -189,7 +189,7 @@ Les guides détaillés sont maintenus en anglais et partagés par toutes les éd
 
 ## Contribuer
 
-Les rapports de bugs, corrections ciblées, améliorations de la documentation et corrections de traduction sont les bienvenus. Lisez [CONTRIBUTING.md](../CONTRIBUTING.md) pour la configuration de développement, les vérifications et la distinction entre les références des compétences et les traductions destinées aux lecteurs. Utilisez les [formulaires de signalement](https://github.com/NamhyeonKo/tag-ontology-wiki/issues/new/choose) pour signaler un bug ou suggérer une fonctionnalité.
+Les rapports de bugs, corrections ciblées, améliorations de la documentation et corrections de traduction sont les bienvenus. Lisez [CONTRIBUTING.md](../CONTRIBUTING.md) pour la configuration de développement, les vérifications et la distinction entre les références des compétences et les traductions destinées aux lecteurs. Utilisez les [formulaires de signalement](https://github.com/tag-ontology/tag-ontology-wiki/issues/new/choose) pour signaler un bug ou suggérer une fonctionnalité.
 
 ## Soutien
 

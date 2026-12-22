@@ -12,7 +12,7 @@
 ## 환경 구성 및 검증
 
 ```bash
-git clone https://github.com/NamhyeonKo/tag-ontology-wiki.git
+git clone https://github.com/tag-ontology/tag-ontology-wiki.git
 cd tag-ontology-wiki
 uv sync --locked
 uv run ruff check
